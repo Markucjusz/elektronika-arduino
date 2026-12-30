@@ -205,3 +205,37 @@ h2 em { color: #798777; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* Interaktywny panel edukacyjny */
+.dashboard-section { padding-top: 82px; padding-bottom: 82px; background: #f8faf6; max-width: none; padding-right: max(40px, calc((100vw - 1120px) / 2)); padding-left: max(40px, calc((100vw - 1120px) / 2)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.dashboard-overview { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr; gap: 13px; margin-bottom: 14px; }
+.dashboard-progress-card, .dashboard-stat { padding: 21px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.dashboard-progress-heading { display: flex; justify-content: space-between; align-items: center; gap: 15px; }
+.dashboard-progress-heading > div { display: grid; gap: 7px; }
+.dashboard-kicker { color: #879188; font: 9px var(--mono); letter-spacing: .8px; }
+.dashboard-progress-heading strong { font-size: 15px; }
+.dashboard-percent { color: var(--forest); font: 600 22px var(--mono); }
+.progress-track { height: 9px; margin: 18px 0 11px; overflow: hidden; border-radius: 20px; background: #edf1e9; }
+.progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: #8dbb5d; transition: width .25s ease; }
+.dashboard-progress-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.dashboard-stat { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+.dashboard-stat strong { font: 600 27px var(--mono); }
+.dashboard-stat > span:last-child { color: var(--muted); font-size: 11px; }
+.dashboard-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+.dashboard-step { padding: 21px; display: flex; flex-direction: column; min-height: 245px; background: #fff; border: 1px solid var(--line); border-radius: 6px; transition: border-color .2s ease, background .2s ease; }
+.dashboard-step.is-complete { background: #f0f6e9; border-color: #c9ddb8; }
+.dashboard-step-top { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 20px; color: #89938b; font: 9px var(--mono); letter-spacing: .5px; }
+.step-status { color: #8a927f; }
+.is-complete .step-status { color: #426d2d; }
+.dashboard-step h3 { margin-bottom: 8px; font-size: 17px; }
+.dashboard-step p { margin-bottom: 15px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.dashboard-step > a { margin-top: auto; margin-bottom: 15px; font-size: 11px; font-weight: 700; }
+.step-toggle { min-height: 36px; padding: 8px 10px; border: 1px solid #dfe5dc; border-radius: 4px; background: #f8faf6; color: var(--ink); cursor: pointer; font-size: 10px; font-weight: 700; }
+.step-toggle:hover, .step-toggle:focus-visible { border-color: #8dbb5d; outline: 2px solid #c7f36b55; outline-offset: 2px; }
+.is-complete .step-toggle { background: #e4efd9; border-color: #c9ddb8; }
+.dashboard-storage-note { margin: 16px 0 0; color: #7a857c; font-size: 10px; line-height: 1.6; }
+.dashboard-storage-note span { margin-right: 5px; }
+@media (max-width: 850px) { .dashboard-section { padding-right: 28px; padding-left: 28px; } .dashboard-overview { grid-template-columns: 1fr 1fr; } .dashboard-progress-card { grid-column: 1 / -1; } }
+@media (max-width: 650px) { .dashboard-section { padding: 65px 21px; } .dashboard-overview, .dashboard-steps { grid-template-columns: 1fr; } .dashboard-progress-card { grid-column: auto; } .dashboard-stat { min-height: 105px; } }
+@media (prefers-reduced-motion: reduce) { .progress-track span { transition: none; } }
