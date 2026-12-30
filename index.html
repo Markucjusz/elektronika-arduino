@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f6f2">
+    <meta name="description" content="Ucz się elektroniki od podstaw: poznaj komponenty, korzystaj z kalkulatorów i buduj projekty z Arduino.">
+    <title>Elektronika od podstaw — ucz się, licz, buduj</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#start" aria-label="Elektronika od podstaw — strona główna">
+        <span class="brand-mark" aria-hidden="true">e·</span>
+        <span>elektronika<span class="brand-light">od podstaw</span></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <nav id="main-nav" class="main-nav" aria-label="Nawigacja główna">
+        <a href="#sciezka">Ścieżka nauki</a>
+        <a href="#encyklopedia">Encyklopedia</a>
+        <a href="#kalkulatory">Kalkulatory</a>
+        <a href="#projekty">Projekty</a>
+      </nav>
+    </header>
+
+    <main>
+      <section id="start" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Twoje laboratorium zaczyna się tutaj</p>
+          <h1>Elektronika.<br><span>Bez tajemnic.</span></h1>
+          <p class="hero-intro">Od pierwszej diody do własnych projektów z Arduino. Poznaj teorię, sprawdź obliczenia i naucz się budować — krok po kroku.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#sciezka">Zacznij naukę <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#kalkulatory">Przejdź do kalkulatorów <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-meta"><span>BEZPŁATNIE</span><span>·</span><span>PO POLSKU</span><span>·</span><span>OD ZERA</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustracja obwodu elektronicznego">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="circuit-card">
+            <div class="circuit-label"><span class="live-dot"></span> PROSTY OBWÓD · 01</div>
+            <svg class="circuit" viewBox="0 0 420 230" role="img" aria-label="Bateria połączona z rezystorem i diodą LED">
+              <path d="M52 115H128 M190 115H250 M310 115H368V190H52V115 M368 115V40H52V84" />
+              <path class="battery-line" d="M52 84V115 M42 91V108 M62 97V102" />
+              <path d="M128 100L190 130 M128 130L190 100" />
+              <path class="led-shape" d="M250 91L310 115L250 139Z M310 91V139" />
+              <path class="light-ray" d="M274 75L292 57 M288 84L306 66" />
+              <circle class="node" cx="52" cy="115" r="5"/><circle class="node" cx="368" cy="115" r="5"/>
+              <text x="58" y="70">+</text><text x="143" y="166">R</text><text x="267" y="166">LED</text>
+            </svg>
+            <div class="circuit-readout"><span><i></i> Obwód zamknięty</span><strong>5.0 <small>V</small></strong></div>
+          </div>
+          <span class="art-note note-top">ZROZUM</span><span class="art-note note-bottom">ZBUDUJ</span>
+        </div>
+      </section>
+
+      <section class="quick-strip" aria-label="Co znajdziesz na stronie">
+        <div><strong>01</strong><span>Ucz się w swoim tempie</span></div>
+        <div><strong>02</strong><span>Obliczaj przed montażem</span></div>
+        <div><strong>03</strong><span>Buduj prawdziwe układy</span></div>
+      </section>
+
+      <section id="sciezka" class="section learning-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">Plan działania</p><h2>Każdy mistrz<br>zaczyna od <em>jednego obwodu.</em></h2></div>
+          <p class="section-aside">Kolejne tematy bazują na poprzednich. Zdobądź podstawy, zanim przejdziesz do następnego poziomu.</p>
+        </div>
+        <div class="level-grid">
+          <article class="level-card level-featured">
+            <div class="level-top"><span class="level-number">01</span><span class="level-badge">ZACZNIJ TUTAJ</span></div>
+            <div class="level-icon" aria-hidden="true">⌁</div>
+            <p class="level-tag">POZIOM PODSTAWOWY</p>
+            <h3>Pierwsze<br>połączenia</h3>
+            <p>Poznaj napięcie, prąd, opór i prawo Ohma. Naucz się bezpiecznie korzystać z płytki stykowej i multimetru.</p>
+            <a href="#projekty">Zobacz projekty <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="level-card">
+            <div class="level-top"><span class="level-number">02</span></div>
+            <div class="level-icon icon-amber" aria-hidden="true">⌘</div>
+            <p class="level-tag">POZIOM ŚREDNI</p>
+            <h3>Czujniki<br>i sterowanie</h3>
+            <p>Odczytuj sygnały, poznaj PWM i użyj Arduino do sterowania czujnikami oraz urządzeniami.</p>
+            <a href="#projekty">Poznaj Arduino <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="level-card">
+            <div class="level-top"><span class="level-number">03</span></div>
+            <div class="level-icon icon-blue" aria-hidden="true">⌬</div>
+            <p class="level-tag">POZIOM ZAAWANSOWANY</p>
+            <h3>Projektuj<br>samodzielnie</h3>
+            <p>Łącz moduły, planuj zasilanie i poznaj podstawy projektowania niezawodnych układów.</p>
+            <a href="#encyklopedia">Odkryj komponenty <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section id="encyklopedia" class="section encyclopedia-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">Mini-encyklopedia</p><h2>Poznaj swoich<br><em>elektronicznych</em> pomocników.</h2></div>
+          <p class="section-aside">Co robi ten element? Jak go rozpoznać i podłączyć? Tu znajdziesz odpowiedzi bez zbędnego żargonu.</p>
+        </div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Szukaj elementu</span><input id="component-search" type="search" placeholder="Szukaj elementu, np. rezystor..." autocomplete="off"><kbd>/</kbd></label>
+        <div id="component-grid" class="component-grid" aria-live="polite"></div>
+        <p id="no-results" class="no-results" hidden>Nie znaleziono elementu. Spróbuj innej nazwy.</p>
+      </section>
+
+      <section id="kalkulatory" class="section calculator-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">Warsztat obliczeń</p><h2>Najpierw policz.<br><em>Potem podłącz.</em></h2></div>
+          <p class="section-aside">Wpisz swoje wartości i zobacz wynik wraz ze wzorem. Przed montażem zawsze sprawdź parametry elementu.</p>
+        </div>
+        <div class="calculator-grid">
+          <article class="calculator-card">
+            <div class="calc-heading"><span class="calc-icon">Ω</span><span class="calc-index">KALKULATOR 01</span></div>
+            <h3>Prawo Ohma</h3>
+            <p class="calc-description">Oblicz napięcie, prąd lub rezystancję.</p>
+            <label for="ohm-mode">Co chcesz obliczyć?</label>
+            <select id="ohm-mode"><option value="voltage">Napięcie (V)</option><option value="current">Prąd (A)</option><option value="resistance">Rezystancję (Ω)</option></select>
+            <div class="field-row">
+              <label class="field" id="ohm-first-label">Prąd (A)<input id="ohm-first" type="number" min="0" step="any" value="0.02"></label>
+              <label class="field" id="ohm-second-label">Rezystancja (Ω)<input id="ohm-second" type="number" min="0" step="any" value="220"></label>
+            </div>
+            <div class="result-box" aria-live="polite"><span id="ohm-formula">V = I × R</span><strong id="ohm-result">0.00 V</strong><small id="ohm-note">Wprowadź dodatnie wartości.</small></div>
+          </article>
+
+          <article class="calculator-card calc-highlight">
+            <div class="calc-heading"><span class="calc-icon">↗</span><span class="calc-index">KALKULATOR 02</span></div>
+            <h3>Rezystor do LED</h3>
+            <p class="calc-description">Dobierz rezystor ograniczający prąd diody.</p>
+            <div class="field-row">
+              <label class="field">Zasilanie (V)<input id="led-voltage" type="number" min="0" step="any" value="5"></label>
+              <label class="field">Napięcie LED (V)<input id="led-forward" type="number" min="0" step="any" value="2"></label>
+            </div>
+            <label class="field">Prąd LED (mA)<input id="led-current" type="number" min="0" step="any" value="10"></label>
+            <div class="result-box" aria-live="polite"><span>R = (Vzasilania − VLED) ÷ I</span><strong id="led-result">300 Ω</strong><small id="led-note">Moc rezystora: 0.03 W. Wybierz co najmniej 0.125 W.</small></div>
+          </article>
+
+          <article class="calculator-card">
+            <div class="calc-heading"><span class="calc-icon">◒</span><span class="calc-index">KALKULATOR 03</span></div>
+            <h3>Dzielnik napięcia</h3>
+            <p class="calc-description">Sprawdź napięcie wyjściowe dwóch rezystorów.</p>
+            <div class="field-row">
+              <label class="field">Wejście (V)<input id="divider-voltage" type="number" min="0" step="any" value="5"></label>
+              <label class="field">R1 (Ω)<input id="divider-r1" type="number" min="0" step="any" value="10000"></label>
+            </div>
+            <label class="field">R2 (Ω)<input id="divider-r2" type="number" min="0" step="any" value="10000"></label>
+            <div class="result-box" aria-live="polite"><span>Vwy = Vwe × R2 ÷ (R1 + R2)</span><strong id="divider-result">2.50 V</strong><small id="divider-note">Wynik idealny, bez obciążenia na wyjściu.</small></div>
+          </article>
+        </div>
+        <p class="calc-disclaimer"><span aria-hidden="true">ⓘ</span> Wyniki są teoretyczne. Uwzględnij tolerancję elementów, ich maksymalne parametry i warunki pracy.</p>
+      </section>
+
+      <section id="projekty" class="section projects-section">
+        <div class="section-heading">
+          <div><p class="eyebrow">Od teorii do praktyki</p><h2>Małe kroki.<br><em>Wielkie odkrycia.</em></h2></div>
+          <p class="section-aside">Zacznij od prostego obwodu, a potem dodawaj kolejne elementy. Każdy projekt to nowa umiejętność.</p>
+        </div>
+        <div id="project-grid" class="project-grid"></div>
+      </section>
+
+      <section class="safety-banner">
+        <div class="safety-symbol" aria-hidden="true">!</div>
+        <div><p class="eyebrow">Bezpieczeństwo przede wszystkim</p><h2>Eksperymentuj z głową.</h2><p>Zawsze sprawdzaj polaryzację, napięcie i limity prądu elementów. Nie podłączaj silników bezpośrednio do pinów Arduino ani układów do napięcia sieciowego.</p></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand" href="#start"><span class="brand-mark" aria-hidden="true">e·</span><span>elektronika<span class="brand-light">od podstaw</span></span></a>
+      <p>Rozumiej. Obliczaj. Buduj.</p>
+      <a href="https://github.com/Markucjusz/elektronika-arduino">Otwarty projekt na GitHubie ↗</a>
+      <span class="copyright">© 2026</span>
+    </footer>
+  </body>
+</html>
