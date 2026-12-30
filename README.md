@@ -13,6 +13,10 @@ Otwórz `index.html` w przeglądarce. Strona nie wymaga instalowania zależnośc
 - Kalkulatory prawa Ohma, rezystora LED i dzielnika napięcia.
 - Projekty startowe z Arduino i bez mikrokontrolera.
 
+## Panel edukacyjny
+
+Wersja rozwojowa 0.2 wprowadza lokalny panel postępów z trzema etapami wprowadzającymi. Status ukończenia jest przechowywany w `localStorage` na urządzeniu użytkownika — aplikacja nie wymaga konta ani serwera. Dane można utracić po wyczyszczeniu danych przeglądarki.
+
 ## Rozbudowa
 
 Treści są rozdzielone na sekcje strony, a karty encyklopedii i projekty są opisane w `app.js`. Można dodawać kolejne hasła, kalkulatory i projekty bez frameworków ani usług zewnętrznych.
