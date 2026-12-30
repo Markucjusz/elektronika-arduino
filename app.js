@@ -155,3 +155,67 @@ window.addEventListener('resize', () => {
     mainNav.classList.remove('is-open');
   }
 });
+
+
+// Lokalny postęp nauki — dane pozostają wyłącznie w przeglądarce użytkownika.
+const learningSteps = ['basics', 'components', 'calculators'];
+const learningStorageKey = 'elektronika-od-podstaw-progress-v1';
+
+function readLearningProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(learningStorageKey) || '{}');
+    return Object.fromEntries(learningSteps.map((step) => [step, saved[step] === true]));
+  } catch {
+    return Object.fromEntries(learningSteps.map((step) => [step, false]));
+  }
+}
+
+function renderLearningProgress() {
+  const progress = readLearningProgress();
+  const completed = learningSteps.filter((step) => progress[step]).length;
+  const percent = Math.round((completed / learningSteps.length) * 100);
+  const label = document.querySelector('#learning-progress-label');
+  const percentLabel = document.querySelector('#learning-progress-percent');
+  const bar = document.querySelector('#learning-progress-bar');
+  const fill = document.querySelector('#learning-progress-fill');
+  const note = document.querySelector('#learning-progress-note');
+
+  if (!label || !percentLabel || !bar || !fill || !note) return;
+  label.textContent = `${completed} z ${learningSteps.length} etapów`;
+  percentLabel.textContent = `${percent}%`;
+  bar.setAttribute('aria-valuenow', String(percent));
+  fill.style.width = `${percent}%`;
+  note.textContent = completed === learningSteps.length
+    ? 'Świetna robota! Ukończyłeś wszystkie etapy wprowadzające.'
+    : 'Zacznij od dowolnego etapu. Możesz wracać i zmieniać status.';
+
+  learningSteps.forEach((step) => {
+    const done = progress[step];
+    const card = document.querySelector(`[data-step-card="${step}"]`);
+    const status = document.querySelector(`[data-step-status="${step}"]`);
+    const button = document.querySelector(`[data-step-toggle="${step}"]`);
+    if (!card || !status || !button) return;
+    card.classList.toggle('is-complete', done);
+    status.textContent = done ? 'UKOŃCZONO' : 'DO ZROBIENIA';
+    button.textContent = done ? 'Cofnij ukończenie' : 'Oznacz jako ukończone';
+    button.setAttribute('aria-pressed', String(done));
+  });
+}
+
+document.querySelectorAll('[data-step-toggle]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const step = button.dataset.stepToggle;
+    if (!learningSteps.includes(step)) return;
+    const progress = readLearningProgress();
+    progress[step] = !progress[step];
+    try {
+      localStorage.setItem(learningStorageKey, JSON.stringify(progress));
+      renderLearningProgress();
+    } catch {
+      const note = document.querySelector('#learning-progress-note');
+      if (note) note.textContent = 'Przeglądarka zablokowała zapis. Postęp nie został zachowany po odświeżeniu.';
+    }
+  });
+});
+
+renderLearningProgress();
