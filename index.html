@@ -11,12 +11,13 @@
     <script src="app.js" defer></script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Przejdź do treści</a>
     <header class="site-header">
       <a class="brand" href="#start" aria-label="Elektronika od podstaw — strona główna">
         <span class="brand-mark" aria-hidden="true">e·</span>
         <span>elektronika<span class="brand-light">od podstaw</span></span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otwórz menu">Menu</button>
       <nav id="main-nav" class="main-nav" aria-label="Nawigacja główna">
         <a href="#sciezka">Ścieżka nauki</a>
         <a href="#encyklopedia">Encyklopedia</a>
@@ -25,7 +26,7 @@
       </nav>
     </header>
 
-    <main>
+    <main id="main-content">
       <section id="start" class="hero">
         <div class="hero-copy">
           <p class="eyebrow"><span class="eyebrow-dot"></span> Twoje laboratorium zaczyna się tutaj</p>
@@ -118,8 +119,8 @@
             <label for="ohm-mode">Co chcesz obliczyć?</label>
             <select id="ohm-mode"><option value="voltage">Napięcie (V)</option><option value="current">Prąd (A)</option><option value="resistance">Rezystancję (Ω)</option></select>
             <div class="field-row">
-              <label class="field" id="ohm-first-label">Prąd (A)<input id="ohm-first" type="number" min="0" step="any" value="0.02"></label>
-              <label class="field" id="ohm-second-label">Rezystancja (Ω)<input id="ohm-second" type="number" min="0" step="any" value="220"></label>
+              <label class="field" id="ohm-first-label"><span id="ohm-first-label-text">Prąd (A)</span><input id="ohm-first" type="number" min="0" step="any" value="0.02"></label>
+              <label class="field" id="ohm-second-label"><span id="ohm-second-label-text">Rezystancja (Ω)</span><input id="ohm-second" type="number" min="0" step="any" value="220"></label>
             </div>
             <div class="result-box" aria-live="polite"><span id="ohm-formula">V = I × R</span><strong id="ohm-result">0.00 V</strong><small id="ohm-note">Wprowadź dodatnie wartości.</small></div>
           </article>

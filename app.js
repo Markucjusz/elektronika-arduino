@@ -62,10 +62,13 @@ function updateOhm() {
   const mode = ohmMode.value;
   const first = Number(document.querySelector('#ohm-first').value);
   const second = Number(document.querySelector('#ohm-second').value);
-  const firstLabel = mode === 'voltage' ? 'Prąd (A)' : 'Napięcie (V)';
-  const secondLabel = mode === 'resistance' ? 'Prąd (A)' : 'Rezystancja (Ω)';
-  ohmFirstLabel.firstChild.textContent = `${firstLabel}`;
-  ohmSecondLabel.firstChild.textContent = `${secondLabel}`;
+  const labels = {
+    voltage: ['Prąd (A)', 'Rezystancja (Ω)'],
+    current: ['Napięcie (V)', 'Rezystancja (Ω)'],
+    resistance: ['Napięcie (V)', 'Prąd (A)']
+  };
+  document.querySelector('#ohm-first-label-text').textContent = labels[mode][0];
+  document.querySelector('#ohm-second-label-text').textContent = labels[mode][1];
   if (!Number.isFinite(first) || !Number.isFinite(second) || first <= 0 || second <= 0) {
     ohmFormula.textContent = 'Wartości muszą być większe od zera';
     ohmResult.textContent = '—';
@@ -127,11 +130,28 @@ const mainNav = document.querySelector('#main-nav');
 menuToggle.addEventListener('click', () => {
   const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
   menuToggle.setAttribute('aria-expanded', String(!expanded));
+  menuToggle.setAttribute('aria-label', expanded ? 'Otwórz menu' : 'Zamknij menu');
   mainNav.classList.toggle('is-open', !expanded);
 });
 mainNav.addEventListener('click', (event) => {
   if (event.target.closest('a')) {
     menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Otwórz menu');
+    mainNav.classList.remove('is-open');
+  }
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Otwórz menu');
+    mainNav.classList.remove('is-open');
+    menuToggle.focus();
+  }
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 650 && mainNav.classList.contains('is-open')) {
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Otwórz menu');
     mainNav.classList.remove('is-open');
   }
 });
