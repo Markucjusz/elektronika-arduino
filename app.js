@@ -135,76 +135,19 @@ updateOhm();
 updateLed();
 updateDivider();
 
+
 const learningSteps = ['basics', 'arduino', 'components', 'design'];
-const learningStorageKey = 'elektronika-lab-progress-v2';
-
-function readLearningProgress() {
-  try {
-    const current = localStorage.getItem(learningStorageKey);
-    if (current) {
-      const saved = JSON.parse(current);
-      return Object.fromEntries(learningSteps.map((step) => [step, saved[step] === true]));
-    }
-
-    // Zachowaj postęp zapisany przez wcześniejszą wersję panelu.
-    const previous = JSON.parse(localStorage.getItem('elektronika-od-podstaw-progress-v1') || '{}');
-    const migrated = {
-      basics: previous.basics === true,
-      arduino: previous.arduino === true || previous.components === true,
-      design: previous.design === true || previous.practice === true || previous.calculators === true
-    };
-    if (Object.values(migrated).some(Boolean)) {
-      localStorage.setItem(learningStorageKey, JSON.stringify(migrated));
-    }
-    return migrated;
-  } catch (error) {
-    return Object.fromEntries(learningSteps.map((step) => [step, false]));
-  }
+const lessonStorageKey = 'elektronika-lab-lesson-progress-v1';
+function readLessonProgress(){try{return JSON.parse(localStorage.getItem(lessonStorageKey)||'{}')}catch{return {}}}
+function writeLessonProgress(progress){try{localStorage.setItem(lessonStorageKey,JSON.stringify(progress));return true}catch{return false}}
+function renderLearningProgress(){
+ const progress=readLessonProgress(),total=16,completed=Object.values(progress).filter(Boolean).length,pct=Math.round(completed/total*100);
+ const label=document.querySelector('#learning-progress-label'),percent=document.querySelector('#learning-progress-percent'),bar=document.querySelector('#learning-progress-bar'),fill=document.querySelector('#learning-progress-fill'),note=document.querySelector('#learning-progress-note');
+ if(label)label.textContent=completed+' z '+total+' lekcji';if(percent)percent.textContent=pct+'%';if(bar)bar.setAttribute('aria-valuenow',String(pct));if(fill)fill.style.width=pct+'%';
+ if(note)note.textContent=completed===total?'Świetnie! Ukończyłeś wszystkie lekcje.':'Otwórz ścieżkę i oznacz każdą lekcję po jej przerobieniu.';
+ learningSteps.forEach(id=>{const card=document.querySelector('[data-step-card="'+id+'"]'),status=document.querySelector('[data-step-status="'+id+'"]'),button=document.querySelector('[data-step-toggle="'+id+'"]');if(!card||!status||!button)return;const count=Object.keys(progress).filter(k=>k.startsWith(id+'-')&&progress[k]).length;status.textContent=count+' / 4 LEKCJI';card.classList.toggle('is-complete',count===4);button.textContent='Przejdź do lekcji';button.setAttribute('aria-pressed','false')});
 }
-
-function renderLearningProgress() {
-  const progress = readLearningProgress();
-  const completed = learningSteps.filter((step) => progress[step]).length;
-  const percent = Math.round(completed / learningSteps.length * 100);
-  const label = document.querySelector('#learning-progress-label');
-  const percentLabel = document.querySelector('#learning-progress-percent');
-  const bar = document.querySelector('#learning-progress-bar');
-  const fill = document.querySelector('#learning-progress-fill');
-  const note = document.querySelector('#learning-progress-note');
-  label.textContent = completed + ' z ' + learningSteps.length + ' modułów';
-  percentLabel.textContent = percent + '%';
-  bar.setAttribute('aria-valuenow', String(percent));
-  fill.style.width = percent + '%';
-  note.textContent = completed === learningSteps.length ? 'Świetna robota — ukończyłeś wszystkie moduły startowe.' : 'Wybierz moduł, otwórz lekcję i oznacz ją jako ukończoną po przerobieniu materiału.';
-  learningSteps.forEach((step) => {
-    const done = progress[step];
-    const card = document.querySelector('[data-step-card="' + step + '"]');
-    const status = document.querySelector('[data-step-status="' + step + '"]');
-    const button = document.querySelector('[data-step-toggle="' + step + '"]');
-    if (!card || !status || !button) return;
-    card.classList.toggle('is-complete', done);
-    status.textContent = done ? 'UKOŃCZONO' : 'DO ROZPOCZĘCIA';
-    button.textContent = done ? 'Cofnij ukończenie modułu' : 'Oznacz moduł jako ukończony';
-    button.setAttribute('aria-pressed', String(done));
-  });
-}
-
-document.querySelectorAll('[data-step-toggle]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const step = button.dataset.stepToggle;
-    if (!learningSteps.includes(step)) return;
-    const progress = readLearningProgress();
-    progress[step] = !progress[step];
-    try {
-      localStorage.setItem(learningStorageKey, JSON.stringify(progress));
-      renderLearningProgress();
-    } catch (error) {
-      document.querySelector('#learning-progress-note').textContent = 'Przeglądarka zablokowała zapis. Postęp nie zostanie zachowany po odświeżeniu.';
-    }
-  });
-});
-renderLearningProgress();
-
+document.querySelectorAll('[data-step-toggle]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.stepToggle;document.querySelector('#category-'+id)?.scrollIntoView({behavior:'smooth'});}));
 
 const curriculumData = [
   {id:'basics',title:'Elektronika od podstaw',desc:'Napięcie, prąd, opór, moc, obwody i pomiary.',lessons:[['Wielkości elektryczne','Poznaj V, A, Ω i W oraz zależności między nimi.'],['Prawo Ohma','Oblicz napięcie, prąd i rezystancję.'],['Obwody szeregowe i równoległe','Zrozum, jak zmieniają się prąd i napięcie.'],['Pierwszy obwód LED','Zbuduj LED z rezystorem i sprawdź polaryzację.']]},
@@ -212,34 +155,32 @@ const curriculumData = [
   {id:'components',title:'Komponenty i czujniki',desc:'Elementy pasywne, półprzewodniki, czujniki i oznaczenia.',lessons:[['Rezystory i kondensatory','Poznaj wartości, tolerancję, moc i pojemność.'],['Diody i tranzystory','Rozpoznaj polaryzację i funkcje półprzewodników.'],['Czujniki','Porównaj czujniki temperatury, światła i odległości.'],['Oznaczenia elementów','Odczytaj paski rezystora i kody SMD.']]},
   {id:'design',title:'Projektowanie układów',desc:'Schematy, dobór elementów, prototypowanie i diagnostyka.',lessons:[['Czytanie schematów','Rozpoznaj symbole i połączenia.'],['Dobór komponentów','Uwzględnij parametry, tolerancje i zapas.'],['Prototypowanie','Zaplanuj montaż i testy na płytce stykowej.'],['Diagnostyka','Wykonuj pomiary i dokumentuj rozwiązania.']]}
 ];
+
 const curriculumRoot = document.querySelector('#learning-curriculum');
-if (curriculumRoot) {
-  curriculumRoot.innerHTML = curriculumData.map((path, index) =>
-    '<article class="curriculum-path" id="category-' + path.id + '">' +
-      '<div class="curriculum-path-heading"><span class="curriculum-kicker">ŚCIEŻKA 0' + (index + 1) + '</span><h3>' + path.title + '</h3><p>' + path.desc + '</p></div>' +
-      '<div class="curriculum-lessons">' + path.lessons.map((lesson, i) =>
-        '<details class="curriculum-lesson" id="lesson-' + path.id + '-' + i + '"><summary><span>' + String(i + 1).padStart(2, '0') + '</span><strong>' + lesson[0] + '</strong><small>' + lesson[1] + '</small><b>＋</b></summary><div class="curriculum-lesson-body"><p>' + lesson[1] + '</p><p><strong>Cel:</strong> Zrozum zagadnienie i zastosuj je w praktyce. Przejdź od krótkiego wyjaśnienia do własnego eksperymentu.</p><p><strong>Ćwiczenie:</strong> Zapisz najważniejszą zależność, sprawdź ją na przykładzie i porównaj wynik z kalkulatorem lub pomiarem.</p></div></details>'
-      ).join('') + '</div>' +
-    '</article>'
-  ).join('');
-}
-
-
-const bandData = {
-  black:['Czarny',0,'#202124'],brown:['Brązowy',1,'#795548'],red:['Czerwony',2,'#e53935'],orange:['Pomarańczowy',3,'#fb8c00'],yellow:['Żółty',4,'#fdd835'],green:['Zielony',5,'#43a047'],blue:['Niebieski',6,'#1e88e5'],violet:['Fioletowy',7,'#8e24aa'],gray:['Szary',8,'#9e9e9e'],white:['Biały',9,'#f5f5f5'],gold:['Złoty',-1,'#c49a36'],silver:['Srebrny',-2,'#b7bdc5']
+const lessonDetails = {
+ 'basics-0':['Napięcie to różnica potencjałów, prąd to uporządkowany przepływ ładunku, a rezystancja opisuje przeciwstawianie się przepływowi.','Wolt (V), amper (A), om (Ω) i wat (W) opisują różne cechy obwodu.','Porównaj napięcie 5 V i 3,3 V oraz wskaż, co mierzy amperomierz.','Napięcie mierzymy w woltach, prąd w amperach.'],
+ 'basics-1':['Prawo Ohma łączy napięcie, prąd i rezystancję: U = I × R. Możesz przekształcić wzór, aby obliczyć dowolną z tych wielkości.','Dla 0,02 A i 220 Ω napięcie wynosi 4,4 V.','Oblicz napięcie dla 10 mA płynących przez 470 Ω.','0,01 A × 470 Ω = 4,7 V.'],
+ 'basics-2':['W połączeniu szeregowym elementy mają ten sam prąd. W połączeniu równoległym każda gałąź ma to samo napięcie.','Przerwanie jednej ścieżki w obwodzie szeregowym zatrzymuje prąd w całym obwodzie.','Wskaż, w którym połączeniu jedna z dwóch diod może zgasnąć bez wyłączenia drugiej.','W połączeniu równoległym.'],
+ 'basics-3':['LED ma anodę i katodę. Rezystor szeregowy ogranicza prąd, chroniąc diodę przed uszkodzeniem.','Dla zasilania 5 V, spadku LED 2 V i prądu 10 mA obliczamy R = (5−2)/0,01 = 300 Ω.','Dobierz rezystor dla zasilania 5 V, LED 2 V i prądu 15 mA.','R = 200 Ω; wybierz najbliższą wyższą wartość z szeregu standardowego.'],
+ 'arduino-0':['Arduino UNO łączy mikrokontroler, zasilanie, piny wejścia/wyjścia i interfejs USB.','Piny cyfrowe obsługują stany HIGH/LOW, a wejścia analogowe mierzą napięcie w swoim zakresie.','Znajdź na swojej płytce piny GND, 5V, D13 i A0.','To podstawowe punkty do zasilania, sterowania LED i odczytu sygnału analogowego.'],
+ 'arduino-1':['Szkic Arduino składa się zwykle z setup(), uruchamianego raz, oraz loop(), wykonywanego cyklicznie.','pinMode(LED_BUILTIN, OUTPUT) ustawia pin jako wyjście, a digitalWrite() zmienia jego stan.','Jaką funkcję wykorzystasz do powtarzania sekwencji migania?','loop(), ponieważ jej zawartość jest wykonywana cyklicznie.'],
+ 'arduino-2':['Wejście cyfrowe odczytuje HIGH lub LOW. INPUT_PULLUP włącza wewnętrzny rezystor podciągający.','Przycisk podłączony między pin a GND daje LOW po naciśnięciu.','Dlaczego warto użyć INPUT_PULLUP zamiast pozostawić wejście niepodłączone?','Niepodłączone wejście może mieć niestabilny, przypadkowy stan.'],
+ 'arduino-3':['Czujniki przekazują dane analogowo, cyfrowo lub przez magistrale takie jak I²C, SPI i UART.','Serial.begin(9600) inicjuje komunikację, a Serial.println() wysyła dane do monitora portu szeregowego.','Jakie trzy informacje sprawdzisz przed podłączeniem nowego czujnika?','Napięcie zasilania, pinout i rodzaj sygnału/protokołu.'],
+ 'components-0':['Rezystor ogranicza prąd, a kondensator magazynuje ładunek i pomaga filtrować zmiany napięcia.','Kod SMD 103 oznacza 10 kΩ, a 104 na kondensatorze zwykle oznacza 100 nF.','Czy rezystor ma polaryzację?','Nie. Zwykły rezystor można podłączyć w dowolnym kierunku.'],
+ 'components-1':['Dioda przewodzi w jednym kierunku. Tranzystor może pracować jako przełącznik albo wzmacniacz.','Pasek na typowej diodzie prostowniczej oznacza katodę. Tranzystory mają wyprowadzenia zależne od modelu.','Co należy sprawdzić przed podłączeniem nieznanego tranzystora?','Dokładny model, pinout i parametry w nocie katalogowej.'],
+ 'components-2':['Czujnik zamienia wielkość fizyczną na sygnał możliwy do odczytania przez układ.','LDR zmienia rezystancję wraz z oświetleniem, a LM35 generuje analogowe napięcie zależne od temperatury.','Czy każdy czujnik można zasilić napięciem 5 V?','Nie. Trzeba sprawdzić dopuszczalne napięcie konkretnego modelu.'],
+ 'components-3':['W kodzie 4-paskowym dwa pierwsze paski to cyfry, trzeci to mnożnik, a czwarty tolerancja. W kodzie 5-paskowym pierwsze trzy paski są cyframi.','Brązowy–czarny–czerwony–złoty oznacza 1 kΩ ±5%. Kod SMD 472 oznacza 4,7 kΩ.','Odczytaj wartość: czerwony–fioletowy–pomarańczowy–złoty.','27 × 1000 Ω = 27 kΩ ±5%.'],
+ 'design-0':['Schemat przedstawia funkcje i połączenia elementów, a nie ich fizyczne rozmieszczenie na płytce.','Węzły i symbole masy pomagają rozpoznać punkty elektrycznie połączone.','Czy dwa przewody skrzyżowane na schemacie zawsze są połączone?','Nie. Zależy to od oznaczenia węzła i konwencji schematu.'],
+ 'design-1':['Dobierając element, sprawdź napięcie, prąd, moc, tolerancję, temperaturę pracy i zapas bezpieczeństwa.','Rezystor może mieć właściwą rezystancję, ale zbyt małą moc znamionową.','Dlaczego nie warto dobierać elementu dokładnie na granicy jego parametrów?','Zapas ogranicza przegrzewanie i zwiększa niezawodność.'],
+ 'design-2':['Buduj układ etapami: zasilanie, podstawowy obwód, pomiar, a dopiero później kolejne moduły.','Przed włączeniem zasilania sprawdź zwarcia, polaryzację i poprawność połączeń.','W jakiej kolejności uruchomisz nowy układ?','Najpierw kontrola połączeń i zasilania, potem uruchamianie kolejnych bloków.'],
+ 'design-3':['Diagnostykę prowadź metodycznie: sprawdź zasilanie, masę, połączenia i sygnały, zmieniając jedną rzecz naraz.','Multimetr pozwala mierzyć napięcie i rezystancję; pomiar rezystancji wykonuj przy odłączonym zasilaniu.','Dlaczego warto zapisywać pomiary i zmiany w projekcie?','Ułatwia to znalezienie przyczyny problemu i odtworzenie działającego układu.']
 };
-const bandSelects=['band-1','band-2','band-3','band-multiplier','band-tolerance'];
-const bandOptions={ 'band-1':Object.keys(bandData).slice(0,10),'band-2':Object.keys(bandData).slice(0,10),'band-3':Object.keys(bandData).slice(0,10),'band-multiplier':Object.keys(bandData),'band-tolerance':['brown','red','green','blue','violet','gray','gold','silver'] };
-bandSelects.forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=bandOptions[id].map(k=>'<option value="'+k+'">'+bandData[k][0]+'</option>').join('')});
-if(document.getElementById('band-1')){document.getElementById('band-1').value='brown';document.getElementById('band-2').value='black';document.getElementById('band-multiplier').value='red';document.getElementById('band-tolerance').value='gold';}
-function decodeResistor(){
- const count=Number(document.getElementById('band-count').value);document.getElementById('third-band-label').hidden=count!==5;const keys=['band-1','band-2',...(count===5?['band-3']:[]),'band-multiplier','band-tolerance'].map(id=>document.getElementById(id)?.value).filter(Boolean);
- const digits=keys.slice(0,count===5?3:2).map(k=>bandData[k][1]),mult=keys[count===5?3:2],tol=keys[count===5?4:3],factor=mult==='gold'?.1:mult==='silver'?.01:Math.pow(10,bandData[mult][1]),base=Number(digits.join('')),value=base*factor;
- const fmt=n=>n>=1e6?(n/1e6)+' MΩ':n>=1e3?(n/1e3)+' kΩ':n+' Ω';
- document.getElementById('resistor-value').textContent=fmt(value)+' ±'+({brown:1,red:2,green:.5,blue:.25,violet:.1,gray:.05,gold:5,silver:10}[tol])+'%';
- document.getElementById('resistor-bands').innerHTML='<span class="resistor-body"></span>'+keys.map(k=>'<i style="--band:'+bandData[k][2]+'"></i>').join('');
+function renderCurriculum(){
+ const progress=readLessonProgress();
+ curriculumRoot.innerHTML=curriculumData.map((path,index)=>'<article class="curriculum-path" id="category-'+path.id+'"><div class="curriculum-path-heading"><span class="curriculum-kicker">ŚCIEŻKA 0'+(index+1)+'</span><h3>'+path.title+'</h3><p>'+path.desc+'</p></div><div class="curriculum-lessons">'+path.lessons.map((lesson,i)=>{const key=path.id+'-'+i,detail=lessonDetails[key],done=!!progress[key];return '<details class="curriculum-lesson" id="lesson-'+key+'"><summary><span>'+String(i+1).padStart(2,'0')+'</span><strong>'+lesson[0]+'</strong><small>'+lesson[1]+'</small><b>'+(done?'✓':'＋')+'</b></summary><div class="curriculum-lesson-body"><h4>Wyjaśnienie</h4><p>'+detail[0]+'</p><h4>Przykład</h4><p>'+detail[1]+'</p><div class="lesson-task"><strong>Ćwiczenie</strong><p>'+detail[2]+'</p><details class="lesson-answer"><summary>Sprawdź odpowiedź</summary><p>'+detail[3]+'</p></details></div><button type="button" class="lesson-complete" data-lesson="'+key+'" aria-pressed="'+done+'">'+(done?'Cofnij ukończenie':'Oznacz lekcję jako ukończoną')+'</button></div></details>'}).join('')+'</div></article>').join('');
+ curriculumRoot.querySelectorAll('[data-lesson]').forEach(button=>button.addEventListener('click',()=>{const p=readLessonProgress(),key=button.dataset.lesson;p[key]=!p[key];if(writeLessonProgress(p)){renderCurriculum();renderLearningProgress()}else button.textContent='Nie udało się zapisać postępu'}));
 }
-['band-count',...bandSelects].forEach(id=>document.getElementById(id)?.addEventListener('change',decodeResistor));document.getElementById('band-3').value='red';decodeResistor();
+renderCurriculum();renderLearningProgress();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('#main-nav');
