@@ -19,7 +19,7 @@
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otwórz menu">Menu</button>
     <nav id="main-nav" class="main-nav" aria-label="Nawigacja główna">
-      <a href="#sciezka">Ścieżka nauki</a><a href="#materialy">Lekcje</a><a href="#encyklopedia">Komponenty</a><a href="#kalkulatory">Kalkulatory</a><a href="#projekty">Projekty</a>
+      <a href="#sciezka">Ścieżka nauki</a><a href="#materialy">Akademia</a><a href="#encyklopedia">Komponenty</a><a href="#kalkulatory">Kalkulatory</a><a href="#projekty">Projekty</a>
     </nav>
   </header>
 
@@ -81,9 +81,9 @@
         <div class="dashboard-stat"><span class="mini-label">WARSZTAT</span><strong>03</strong><span>praktyczne kalkulatory</span></div>
       </div>
       <div class="dashboard-steps">
-        <article class="dashboard-step" data-step-card="basics"><div class="step-top"><span>MODUŁ 01</span><span data-step-status="basics">DO ROZPOCZĘCIA</span></div><h3>Fundamenty elektroniki</h3><p>Napięcie, prąd, rezystancja i pierwszy bezpieczny obwód.</p><a class="step-link" href="#lekcja-podstawy">Otwórz materiał <span>↗</span></a><button type="button" class="step-toggle" data-step-toggle="basics" aria-pressed="false">Oznacz moduł jako ukończony</button></article>
-        <article class="dashboard-step" data-step-card="components"><div class="step-top"><span>MODUŁ 02</span><span data-step-status="components">DO ROZPOCZĘCIA</span></div><h3>Komponenty i Arduino</h3><p>Poznaj elementy, piny i zasady łączenia układów.</p><a class="step-link" href="#lekcja-arduino">Otwórz materiał <span>↗</span></a><button type="button" class="step-toggle" data-step-toggle="components" aria-pressed="false">Oznacz moduł jako ukończony</button></article>
-        <article class="dashboard-step" data-step-card="practice"><div class="step-top"><span>MODUŁ 03</span><span data-step-status="practice">DO ROZPOCZĘCIA</span></div><h3>Projektowanie i pomiary</h3><p>Planuj obwód, dobieraj elementy i sprawdzaj wyniki.</p><a class="step-link" href="#lekcja-projekt">Otwórz materiał <span>↗</span></a><button type="button" class="step-toggle" data-step-toggle="practice" aria-pressed="false">Oznacz moduł jako ukończony</button></article>
+        <article class="dashboard-step" data-step-card="basics"><div class="step-top"><span>MODUŁ 01</span><span data-step-status="basics">0 / 4 LEKCJI</span></div><h3>Fundamenty elektroniki</h3><p>Napięcie, prąd, rezystancja i pierwszy bezpieczny obwód.</p><a class="step-link" href="#category-basics">Otwórz ścieżkę <span>↗</span></a><button type="button" class="step-toggle" data-step-toggle="basics" aria-pressed="false">Oznacz moduł jako ukończony</button></article>
+        <article class="dashboard-step" data-step-card="arduino"><div class="step-top"><span>MODUŁ 02</span><span data-step-status="arduino">0 / 4 LEKCJI</span></div><h3>Arduino i mikrokontrolery</h3><p>Od poznania płytki po czujniki, program i sterowanie.</p><a class="step-link" href="#category-arduino">Otwórz ścieżkę <span>↗</span></a><button type="button" class="step-toggle" data-step-toggle="arduino" aria-pressed="false">Oznacz moduł jako ukończony</button></article>
+        <article class="dashboard-step" data-step-card="design"><div class="step-top"><span>MODUŁ 03</span><span data-step-status="design">0 / 4 LEKCJI</span></div><h3>Projektowanie układów</h3><p>Od wymagań i schematu po prototyp, testy i dokumentację.</p><a class="step-link" href="#category-design">Otwórz ścieżkę <span>↗</span></a><button type="button" class="step-toggle" data-step-toggle="design" aria-pressed="false">Oznacz moduł jako ukończony</button></article>
       </div>
       <p class="storage-note">◈ Postęp jest przechowywany lokalnie na tym urządzeniu. Nie potrzebujesz konta.</p>
     </section>
@@ -91,51 +91,30 @@
     <section id="sciezka" class="section path-section">
       <div class="section-heading"><div><p class="eyebrow">UPORZĄDKOWANA DROGA</p><h2>Od pierwszego kroku<br>do własnego układu<span class="heading-period">.</span></h2></div><p class="section-aside">Każdy poziom prowadzi do konkretnego materiału. Nie ma pustych odnośników ani skakania do przypadkowych sekcji.</p></div>
       <div class="path-grid">
-        <a class="path-card path-card-featured" href="#lekcja-podstawy"><span class="path-number">01 / START</span><span class="path-icon icon-circuit">⌁</span><span class="path-level">POZIOM PODSTAWOWY</span><h3>Pierwsze połączenia</h3><p>Zrozum, czym są napięcie, prąd i rezystancja. Zbuduj obwód LED z rezystorem.</p><span class="path-cta">Przejdź do lekcji <b>↗</b></span></a>
-        <a class="path-card" href="#lekcja-arduino"><span class="path-number">02 / ROZWIJAJ SIĘ</span><span class="path-icon icon-sensor">⌘</span><span class="path-level">POZIOM ŚREDNI</span><h3>Czujniki i sterowanie</h3><p>Poznaj Arduino, wejścia i wyjścia cyfrowe oraz podstawy odczytu czujników.</p><span class="path-cta">Przejdź do lekcji <b>↗</b></span></a>
-        <a class="path-card" href="#lekcja-projekt"><span class="path-number">03 / TWÓRZ</span><span class="path-icon icon-design">⌬</span><span class="path-level">POZIOM ROZSZERZONY</span><h3>Projektuj samodzielnie</h3><p>Łącz wiedzę, dobieraj komponenty i sprawdzaj projekt przed montażem.</p><span class="path-cta">Przejdź do lekcji <b>↗</b></span></a>
+        <a class="path-card path-card-featured" href="#category-basics"><span class="path-number">01 / START</span><span class="path-icon icon-circuit">⌁</span><span class="path-level">POZIOM PODSTAWOWY</span><h3>Pierwsze połączenia</h3><p>Zrozum, czym są napięcie, prąd i rezystancja. Zbuduj obwód LED z rezystorem.</p><span class="path-cta">Przejdź do lekcji <b>↗</b></span></a>
+        <a class="path-card" href="#category-arduino"><span class="path-number">02 / ROZWIJAJ SIĘ</span><span class="path-icon icon-sensor">⌘</span><span class="path-level">POZIOM ŚREDNI</span><h3>Czujniki i sterowanie</h3><p>Poznaj Arduino, wejścia i wyjścia cyfrowe oraz podstawy odczytu czujników.</p><span class="path-cta">Przejdź do lekcji <b>↗</b></span></a>
+        <a class="path-card" href="#category-design"><span class="path-number">03 / TWÓRZ</span><span class="path-icon icon-design">⌬</span><span class="path-level">POZIOM ROZSZERZONY</span><h3>Projektuj samodzielnie</h3><p>Łącz wiedzę, dobieraj komponenty i sprawdzaj projekt przed montażem.</p><span class="path-cta">Przejdź do lekcji <b>↗</b></span></a>
       </div>
     </section>
 
     <section id="materialy" class="section materials-section">
-      <div class="section-heading"><div><p class="eyebrow">MATERIAŁY EDUKACYJNE</p><h2>Wiedza, którą<br>od razu wykorzystasz<span class="heading-period">.</span></h2></div><p class="section-aside">Każda lekcja ma ten sam czytelny układ: cel, wyjaśnienie, przykład, zadanie i krótkie sprawdzenie wiedzy.</p></div>
-      <article id="lekcja-podstawy" class="lesson-panel">
-        <div class="lesson-heading"><div><span class="lesson-index">LEKCJA 01</span><span class="lesson-level">PODSTAWY</span><h3>Jak działa prosty obwód elektryczny?</h3><p>Cel: zrozumieć zależność między napięciem, prądem i rezystancją.</p></div><div class="lesson-visual lesson-visual-circuit" aria-hidden="true"><svg viewBox="0 0 220 130"><path d="M25 65H62 M105 65H145 M180 65H195V105H25V65 M195 65V25H25V50" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M62 65l9-13 9 26 9-26 9 26 7-13" fill="none" stroke="#e6b56f" stroke-width="4" stroke-linejoin="round"/><path d="M145 48l30 17-30 17z" fill="#8ce5ce" stroke="currentColor" stroke-width="2"/><path d="M175 48v34" stroke="currentColor" stroke-width="3"/><path d="M25 50v15 M17 54v7 M33 58v-1" stroke="currentColor" stroke-width="2"/></svg></div></div>
-        <div class="lesson-content"><div><h4>1. Trzy wielkości, które musisz znać</h4><p><strong>Napięcie (V)</strong> opisuje różnicę potencjałów — można je porównać do ciśnienia, które „napędza” przepływ ładunków. <strong>Prąd (A)</strong> to tempo przepływu ładunku. <strong>Rezystancja (Ω)</strong> opisuje, jak mocno element ogranicza ten przepływ.</p><div class="formula-card"><span>PRAWO OHMA</span><strong>U = I × R</strong><small>napięcie = prąd × rezystancja</small></div></div><div><h4>2. Przykład: dioda LED</h4><p>Masz zasilanie 5 V, diodę o spadku napięcia 2 V i chcesz przepuścić 10 mA. Rezystor powinien przejąć różnicę 3 V.</p><div class="calculation-line"><span>R = (5 V − 2 V) ÷ 0,01 A</span><strong>300 Ω</strong></div><p>W praktyce wybierz najbliższą wyższą wartość z szeregu, np. 330 Ω, i sprawdź parametry diody.</p></div></div>
-        <div class="lesson-task"><div><span class="task-label">ZADANIE PRAKTYCZNE</span><h4>Zbuduj pierwszy obwód</h4><p>Połącz źródło 5 V, rezystor 330 Ω i diodę LED szeregowo. Przed włączeniem sprawdź polaryzację diody. Nie używaj napięcia sieciowego.</p></div><a class="button button-small" href="#kalkulatory">Oblicz rezystor ↗</a></div>
-        <details class="knowledge-check"><summary>Sprawdź swoją wiedzę — dlaczego LED potrzebuje rezystora?</summary><p>Rezystor ogranicza prąd. Bez niego prąd może przekroczyć dopuszczalną wartość i uszkodzić diodę lub inne elementy układu.</p></details>
-      </article>
-
-      <article id="lekcja-arduino" class="lesson-panel">
-        <div class="lesson-heading"><div><span class="lesson-index">LEKCJA 02</span><span class="lesson-level lesson-level-blue">ARDUINO</span><h3>Wejścia, wyjścia i czujniki</h3><p>Cel: zrozumieć, jak mikrokontroler odbiera sygnały i steruje elementami.</p></div><div class="lesson-visual lesson-visual-chip" aria-hidden="true"><svg viewBox="0 0 220 130"><rect x="64" y="22" width="92" height="86" rx="8" fill="#18384a" stroke="#8ce5ce" stroke-width="2"/><rect x="89" y="43" width="42" height="42" rx="4" fill="#294f5e" stroke="#8ce5ce"/><path d="M74 12v10 M91 12v10 M108 12v10 M125 12v10 M142 12v10 M74 108v10 M91 108v10 M108 108v10 M125 108v10 M142 108v10 M54 34h10 M54 51h10 M54 68h10 M54 85h10 M156 34h10 M156 51h10 M156 68h10 M156 85h10" stroke="#e6b56f" stroke-width="3" stroke-linecap="round"/><text x="110" y="69" fill="#eaf4ef" font-size="10" text-anchor="middle">MCU</text></svg></div></div>
-        <div class="lesson-content"><div><h4>1. Mikrokontroler komunikuje z otoczeniem</h4><p>Arduino wykonuje program i korzysta z pinów. <strong>Wejście</strong> odbiera informację, np. stan przycisku. <strong>Wyjście</strong> steruje elementem, np. diodą LED. Pin cyfrowy rozpoznaje dwa stany: LOW i HIGH.</p><div class="formula-card"><span>LOGIKA CYFROWA</span><strong>LOW / HIGH</strong><small>stan niski / stan wysoki</small></div></div><div><h4>2. Przykład: przycisk steruje LED</h4><p>Przycisk podłącz do wejścia cyfrowego, a diodę z rezystorem do wyjścia. Program odczytuje przycisk i włącza LED, gdy wykryje naciśnięcie.</p><pre class="code-sample"><code>const int buttonPin = 2;
-const int ledPin = 13;
-
-void setup() {
-  pinMode(buttonPin, INPUT_PULLUP);
-  pinMode(ledPin, OUTPUT);
-}
-
-void loop() {
-  bool pressed = digitalRead(buttonPin) == LOW;
-  digitalWrite(ledPin, pressed);
-}</code></pre><p>Przy INPUT_PULLUP przycisk zwiera wejście do GND, dlatego naciśnięcie daje stan LOW.</p></div></div>
-        <div class="lesson-task"><div><span class="task-label">ZADANIE PRAKTYCZNE</span><h4>Odczytaj przycisk</h4><p>Uruchom przykład, sprawdź działanie przycisku i zamień pin LED na inny wolny pin cyfrowy. Zawsze stosuj rezystor przy zewnętrznej diodzie.</p></div><a class="button button-small" href="#projekty">Zobacz projekty ↗</a></div>
-        <details class="knowledge-check"><summary>Sprawdź swoją wiedzę — co oznacza INPUT_PULLUP?</summary><p>Włącza wewnętrzny rezystor podciągający wejście do stanu HIGH. Dzięki temu wejście nie „wisi w powietrzu”, gdy przycisk jest otwarty.</p></details>
-      </article>
-
-      <article id="lekcja-projekt" class="lesson-panel">
-        <div class="lesson-heading"><div><span class="lesson-index">LEKCJA 03</span><span class="lesson-level lesson-level-orange">PROJEKTOWANIE</span><h3>Od pomysłu do bezpiecznego montażu</h3><p>Cel: nauczyć się planować połączenia, dobierać elementy i weryfikować układ.</p></div><div class="lesson-visual lesson-visual-plan" aria-hidden="true"><svg viewBox="0 0 220 130"><rect x="27" y="20" width="166" height="90" rx="7" fill="none" stroke="#e6b56f" stroke-width="2"/><path d="M45 42h46v25h42V42h41 M45 88h38V67 M133 67h41v21" fill="none" stroke="#8ce5ce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="45" cy="42" r="5" fill="#8ce5ce"/><circle cx="174" cy="42" r="5" fill="#8ce5ce"/><circle cx="83" cy="88" r="5" fill="#e6b56f"/><circle cx="174" cy="88" r="5" fill="#e6b56f"/></svg></div></div>
-        <div class="lesson-content"><div><h4>1. Zacznij od wymagań</h4><p>Zapisz, co układ ma robić, jakie ma źródło zasilania i jakie elementy będą potrzebne. Sprawdź napięcie pracy, maksymalny prąd i polaryzację każdego komponentu.</p><div class="formula-card"><span>KOLEJNOŚĆ PRACY</span><strong>Plan → Oblicz → Sprawdź</strong><small>dopiero potem montuj i zasilaj</small></div></div><div><h4>2. Zweryfikuj projekt</h4><p>Sprawdź, czy prąd i moc mieszczą się w granicach elementów. Pamiętaj, że pin Arduino nie jest zasilaczem do silników ani dużych obciążeń. Do takich urządzeń potrzebny jest odpowiedni stopień sterujący i osobne zasilanie.</p><ul class="check-list"><li>sprawdź polaryzację i połączenia GND</li><li>policz prąd oraz moc elementów</li><li>sprawdź dokumentację komponentów</li><li>uruchamiaj układ etapami</li></ul></div></div>
-        <div class="lesson-task"><div><span class="task-label">ZADANIE PRAKTYCZNE</span><h4>Przygotuj własny plan</h4><p>Wybierz jeden projekt, wypisz komponenty, narysuj połączenia i oblicz wartości przed montażem. Zaznacz punkty, w których wykonasz pomiar multimetrem.</p></div><a class="button button-small" href="#kalkulatory">Otwórz kalkulatory ↗</a></div>
-        <details class="knowledge-check"><summary>Sprawdź swoją wiedzę — dlaczego warto mierzyć przed i po uruchomieniu?</summary><p>Pomiar pozwala wykryć błędne połączenia i potwierdzić, że napięcia oraz prądy są zgodne z założeniami. Zmniejsza ryzyko uszkodzenia komponentów.</p></details>
-      </article>
+      <div class="section-heading"><div><p class="eyebrow">AKADEMIA · PROGRAM NAUKI</p><h2>Trzy ścieżki.<br>Jasny plan rozwoju<span class="heading-period">.</span></h2></div><p class="section-aside">Każda kategoria ma własny program od podstaw do praktyki. Otwieraj lekcje, wykonuj zadania i zapisuj postęp osobno dla każdego etapu.</p></div>
+      <div id="learning-curriculum" class="learning-curriculum"></div>
     </section>
 
     <section id="encyklopedia" class="section encyclopedia-section">
       <div class="section-heading"><div><p class="eyebrow">SŁOWNIK PRAKTYKA</p><h2>Komponenty bez<br>czarnej magii<span class="heading-period">.</span></h2></div><p class="section-aside">Wyszukaj element i rozwiń kartę, aby poznać jego rolę, oznaczenia oraz wskazówki montażowe.</p></div>
-      <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Szukaj komponentu</span><input id="component-search" type="search" placeholder="Szukaj, np. rezystor, LED, tranzystor…" autocomplete="off"><kbd>/</kbd></label>
+      <div class="component-intro"><p>To praktyczna encyklopedia elementów, które spotkasz w zestawach Arduino i prostych układach. Rozwijaj karty, by poznać funkcję, wyprowadzenia, oznaczenia i typowe pułapki.</p><span class="catalog-count">20+ ELEMENTÓW · OD PODSTAW DO ROZSZERZEŃ</span></div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Szukaj komponentu</span><input id="component-search" type="search" placeholder="Szukaj, np. rezystor, LM35, MOSFET…" autocomplete="off"><kbd>/</kbd></label>
       <div id="component-grid" class="component-grid" aria-live="polite"></div><p id="no-results" class="no-results" hidden>Nie znaleziono elementu. Spróbuj innej nazwy.</p>
+      <section class="resistor-guide" id="kod-rezystorow"><div class="resistor-guide-copy"><span class="curriculum-kicker">CZYTANIE OZNACZEŃ</span><h3>Jak odczytać kolorowe paski rezystora?</h3><p>Odczyt zaczynaj od strony, przy której paski są bliżej krawędzi. Pasek tolerancji jest zwykle odsunięty. W typowym kodzie 4-paskowym dwa pierwsze paski to cyfry, trzeci to mnożnik, a czwarty tolerancja. W kodzie 5-paskowym pierwsze trzy paski są cyframi.</p><div class="resistor-band-legend"><div><strong>4 paski</strong><span>cyfra · cyfra · mnożnik · tolerancja</span></div><div><strong>5 pasków</strong><span>cyfra · cyfra · cyfra · mnożnik · tolerancja</span></div></div></div>
+        <div class="resistor-decoder"><div class="decoder-top"><strong>Dekoder rezystora</strong><label>Liczba pasków<select id="band-count"><option value="4">4 paski</option><option value="5">5 pasków</option></select></label></div>
+          <div id="resistor-bands" class="resistor-preview" aria-label="Podgląd kolorowych pasków"></div>
+          <div class="decoder-fields"><label>1. pasek<select id="band-1"></select></label><label>2. pasek<select id="band-2"></select></label><label class="five-band-only" hidden>3. pasek<select id="band-5"></select></label><label>Mnożnik<select id="band-3"></select></label><label>Tolerancja<select id="band-4"></select></label></div>
+          <div class="decoder-result"><span>ODCZYTANA WARTOŚĆ</span><strong id="resistor-value">1 kΩ ±5%</strong><small id="resistor-explanation"></small></div>
+        </div>
+      </section>
+      <div class="resistor-reference"><h4>Ściąga kolorów</h4><p><strong>Cyfry:</strong> czarny 0, brązowy 1, czerwony 2, pomarańczowy 3, żółty 4, zielony 5, niebieski 6, fioletowy 7, szary 8, biały 9.</p><p><strong>Tolerancja:</strong> brązowy ±1%, czerwony ±2%, zielony ±0,5%, niebieski ±0,25%, fioletowy ±0,1%, szary ±0,05%, złoty ±5%, srebrny ±10%. Brak paska tolerancji zwykle oznacza ±20%.</p><p><strong>Mnożnik:</strong> czarny ×1, brązowy ×10, czerwony ×100, pomarańczowy ×1k, żółty ×10k, zielony ×100k, niebieski ×1M, złoty ×0,1, srebrny ×0,01.</p></div>
     </section>
 
     <section id="kalkulatory" class="section calculator-section">
@@ -149,7 +128,7 @@ void loop() {
     </section>
 
     <section id="projekty" class="section projects-section">
-      <div class="section-heading"><div><p class="eyebrow">STREFA DOŚWIADCZEŃ</p><h2>Teoria zamienia się<br>w działający układ<span class="heading-period">.</span></h2></div><p class="section-aside">Zacznij od prostych eksperymentów. Rozwiń projekt, aby zobaczyć listę części i kolejność pracy.</p></div>
+      <div class="section-heading"><div><p class="eyebrow">STREFA DOŚWIADCZEŃ</p><h2>Teoria zamienia się<br>w działający układ<span class="heading-period">.</span></h2></div><p class="section-aside">Projekty są pogrupowane tematycznie. Wybierz kategorię odpowiadającą temu, czego właśnie się uczysz — od prostych obwodów po czujniki, napędy i integrację.</p></div>
       <div id="project-grid" class="project-grid"></div>
     </section>
 
