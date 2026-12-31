@@ -13,11 +13,12 @@ Otwórz `index.html` w nowoczesnej przeglądarce. Projekt nie wymaga instalowani
 - **Encyklopedia** — rozbudowywany katalog komponentów, czujników, modułów i mikrokontrolerów.
 - **Kalkulatory** — prawo Ohma, rezystor LED i dzielnik napięcia.
 - **Projekty** — podział na kategorie tematyczne.
-- **Dekoder rezystora** — interaktywny odczyt kodu 4- i 5-paskowego.- **Postęp nauki** — lokalny zapis ukończonych lekcji w `localStorage`, z migracją wcześniejszego postępu.
+- **Dekoder rezystora** — interaktywny odczyt kodu 4- i 5-paskowego.
+- **Postęp nauki** — lokalny zapis ukończonych lekcji w `localStorage`, z migracją wcześniejszego postępu.
 
 ## Prywatność i dane
 
-Platforma działa bez konta i backendu. Status ukończenia modułów jest przechowywany wyłącznie w pamięci lokalnej przeglądarki. Wyczyszczenie danych witryny może usunąć zapisany postęp.
+Platforma działa bez konta i backendu. Status ukończenia lekcji jest przechowywany wyłącznie w pamięci lokalnej przeglądarki. Wyczyszczenie danych witryny może usunąć zapisany postęp.
 
 ## Technologie
 
