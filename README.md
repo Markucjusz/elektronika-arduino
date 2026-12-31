@@ -1,17 +1,13 @@
-# Elektronika od podstaw
+# Elektronika Lab
 
 [![Deploy to GitHub Pages](https://github.com/Markucjusz/elektronika-arduino/actions/workflows/pages.yml/badge.svg)](https://github.com/Markucjusz/elektronika-arduino/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Prosty, rozwijalny serwis edukacyjny po polsku: nauka elektroniki i Arduino, mini-encyklopedia komponentów, kalkulatory oraz instrukcje projektów uporządkowane według poziomu trudności.
-
-**Strona publikowana:** https://markucjusz.github.io/elektronika-arduino/
+Praktyczna platforma edukacyjna po polsku do nauki elektroniki i Arduino. Łączy krótkie lekcje, mini-encyklopedię komponentów, kalkulatory i projekty krok po kroku.
 
 ## Uruchomienie
 
-Otwórz `index.html` w przeglądarce. Strona nie wymaga instalowania zależności ani usługi zewnętrznej.
-
-Do lokalnego uruchomienia z serwerem HTTP:
+Otwórz `index.html` w nowoczesnej przeglądarce. Projekt nie wymaga instalowania zależności ani backendu. Możesz też uruchomić lokalny serwer:
 
 ```bash
 python3 -m http.server 4173
@@ -19,18 +15,24 @@ python3 -m http.server 4173
 
 Następnie otwórz `http://localhost:4173`.
 
-## Zawartość
+## Struktura platformy
 
-- Ścieżka nauki od podstaw elektroniki do projektowania własnych układów.
-- Encyklopedia: rezystor, LED, kondensator, dioda, tranzystor i przycisk.
-- Kalkulatory prawa Ohma, rezystora LED i dzielnika napięcia.
-- Projekty startowe z Arduino i bez mikrokontrolera.
-- Instrukcje komponentów, kroków montażu i przykładowe szkice Arduino.
-- Do wyboru typowe wartości rezystorów E12 i E24.
+- **Ścieżka nauki** — cztery ścieżki: podstawy elektroniki, Arduino, komponenty i projektowanie układów.
+- **Materiały edukacyjne** — cztery ścieżki z lekcjami otwieranymi bezpośrednio z programu nauki.
+- **Encyklopedia** — rozbudowywany katalog komponentów, czujników, modułów i mikrokontrolerów.
+- **Kalkulatory** — prawo Ohma, rezystor LED i dzielnik napięcia.
+- **Projekty** — podział na kategorie tematyczne.
+- **Dekoder rezystora** — interaktywny odczyt kodu 4- i 5-paskowego.
+- **Postęp nauki** — lokalny zapis ukończonych lekcji w `localStorage`, z migracją wcześniejszego postępu.
+- **Szeregi rezystorów** — dobór typowych wartości E12 i E24 w kalkulatorze LED.
 
-## Rozbudowa
+## Prywatność i dane
 
-Treści są rozdzielone na sekcje strony. Karty encyklopedii i projekty są opisane w `app.js`; obliczenia kalkulatorów znajdują się w `calculators.js`.
+Platforma działa bez konta i backendu. Status ukończenia lekcji jest przechowywany wyłącznie w pamięci lokalnej przeglądarki. Wyczyszczenie danych witryny może usunąć zapisany postęp.
+
+## Technologie
+
+Vanilla HTML, CSS i JavaScript. Grafika interfejsu i schematy są tworzone jako wektorowe SVG/CSS — bez zewnętrznych bibliotek i zewnętrznych zasobów graficznych.
 
 ## Testy
 
@@ -40,13 +42,13 @@ node --check calculators.js
 node --test tests/*.test.js
 ```
 
-## Publikacja w GitHub Pages
-
-W ustawieniach repozytorium wybierz **Settings → Pages → Deploy from a branch**, ustaw gałąź `main` i katalog `/ (root)`, a następnie zapisz. Strona będzie dostępna pod adresem `https://markucjusz.github.io/elektronika-arduino/`.
-
 ## Bezpieczeństwo
 
-Przed podłączeniem układu sprawdź napięcie, polaryzację i dopuszczalny prąd elementów. Kalkulatory podają wyniki teoretyczne — w praktyce uwzględnij tolerancję komponentów i sprawdź ich dokumentację. Nie eksperymentuj z napięciem sieciowym.
+Kalkulatory pokazują wyniki teoretyczne. Przed montażem sprawdź dokumentację komponentów, tolerancję, dopuszczalne napięcie, prąd i moc. Pracuj na niskich napięciach; nie eksperymentuj z napięciem sieciowym.
+
+## Publikacja
+
+Po zatwierdzeniu zmian ustaw GitHub Pages na gałąź `main`, katalog `/ (root)`. Adres projektu: https://markucjusz.github.io/elektronika-arduino/
 
 ## Licencja
 
