@@ -22,6 +22,8 @@ function renderComponents(query) {
   const matches = components.filter((item) => [item.name, item.type, item.summary, item.role].join(' ').toLocaleLowerCase('pl').includes(normalized));
   componentGrid.innerHTML = matches.map((item) => '<details class="component-card"><summary><span class="component-glyph" aria-hidden="true">' + item.glyph + '</span><span class="component-title"><span class="component-tag">' + item.type + '</span><strong>' + item.name + '</strong><small>' + item.summary + '</small></span><span class="expand-mark" aria-hidden="true">＋</span></summary><div class="component-detail"><p>' + item.role + '</p><p><strong>Wyprowadzenia:</strong> ' + item.pins + '</p><p><strong>Wskazówka:</strong> ' + item.tip + '</p></div></details>').join('');
   noResults.hidden = matches.length > 0;
+  const countNode = document.querySelector('#component-count');
+  if (countNode) countNode.textContent = String(components.length);
 }
 
 function renderProjects() {
@@ -54,22 +56,6 @@ components.push(
 );
 
 
-components.push(
- {name:'Potencjometr',type:'ELEMENT REGULACYJNY',glyph:'◉',summary:'Reguluje napięcie na wyjściu suwaka.',role:'Działa jako regulowany dzielnik napięcia.',pins:'Dwa końce ścieżki oporowej i suwak.',tip:'Suwak można podłączyć do wejścia analogowego.'},
- {name:'Fotorezystor LDR',type:'CZUJNIK',glyph:'☼',summary:'Zmienia rezystancję zależnie od światła.',role:'Zwykle rezystancja maleje wraz ze wzrostem oświetlenia.',pins:'Nie ma polaryzacji; wymaga dzielnika napięcia.',tip:'Odczytuj napięcie z punktu środkowego dzielnika.'},
- {name:'Termistor NTC',type:'CZUJNIK',glyph:'℃',summary:'Zmniejsza rezystancję przy wzroście temperatury.',role:'Umożliwia pomiar temperatury w dzielniku napięcia.',pins:'Zwykle nie ma polaryzacji.',tip:'Do przeliczenia temperatury potrzebujesz parametrów modelu.'},
- {name:'LM35',type:'CZUJNIK TEMPERATURY',glyph:'T',summary:'Analogowy czujnik temperatury.',role:'Generuje napięcie proporcjonalne do temperatury.',pins:'Zasilanie, masa i wyjście.',tip:'Sprawdź pinout konkretnej obudowy.'},
- {name:'DHT11',type:'CZUJNIK',glyph:'H',summary:'Mierzy temperaturę i wilgotność.',role:'Przekazuje dane cyfrowe.',pins:'VCC, DATA, GND.',tip:'Odczytuj dane z odpowiednią biblioteką i częstotliwością.'},
- {name:'HC-SR04',type:'CZUJNIK ODLEGŁOŚCI',glyph:'◎',summary:'Mierzy odległość ultradźwiękami.',role:'Mierzy czas powrotu impulsu echa.',pins:'VCC, TRIG, ECHO, GND.',tip:'Sprawdź poziom logiczny ECHO przy płytkach 3,3 V.'},
- {name:'Serwo SG90',type:'NAPĘD',glyph:'↻',summary:'Ustawia wał w zadanym położeniu.',role:'Sterowane sygnałem impulsowym.',pins:'Zasilanie, masa i sygnał.',tip:'Przy większym obciążeniu użyj osobnego zasilania.'},
- {name:'Silnik DC',type:'NAPĘD',glyph:'⚙',summary:'Zamienia energię elektryczną na ruch.',role:'Wymaga tranzystora lub mostka H.',pins:'Dwa zaciski zasilania.',tip:'Nigdy nie zasilaj silnika bezpośrednio z pinu Arduino.'},
- {name:'LCD 1602',type:'WYŚWIETLACZ',glyph:'▤',summary:'Pokazuje tekst w dwóch wierszach.',role:'Może pracować równolegle lub przez I²C.',pins:'Zależnie od wersji: VCC, GND, SDA, SCL.',tip:'Sprawdź adres I²C i napięcie modułu.'},
- {name:'74HC595',type:'UKŁAD LOGICZNY',glyph:'▥',summary:'Rozszerza liczbę wyjść cyfrowych.',role:'Przesuwa dane szeregowo i zatrzaskuje je na wyjściach.',pins:'VCC, GND, DATA, CLOCK, LATCH.',tip:'Dodaj kondensator odsprzęgający.'},
- {name:'Moduł przekaźnika',type:'STEROWANIE',glyph:'R',summary:'Przełącza obwód za pomocą styku.',role:'Oddziela obwód sterujący od przełączanego.',pins:'VCC, GND, IN oraz COM/NO/NC.',tip:'Pracuj na niskich napięciach i sprawdź parametry styków.'},
- {name:'Płytka stykowa',type:'PROTOTYPOWANIE',glyph:'▦',summary:'Buduj obwody bez lutowania.',role:'Wewnętrzne listwy łączą określone grupy otworów.',pins:'Szyny zasilania i grupy połączeń.',tip:'Sprawdź przerwy w szynach zasilania.'},
- {name:'Arduino UNO R3',type:'MIKROKONTROLER',glyph:'⌘',summary:'Popularna płytka do nauki elektroniki.',role:'Odczytuje wejścia, wykonuje program i steruje wyjściami.',pins:'Piny cyfrowe, analogowe, zasilanie i GND.',tip:'Przestrzegaj limitów prądowych pinów.'},
- {name:'ESP32',type:'MIKROKONTROLER',glyph:'⌁',summary:'Mikrokontroler z Wi-Fi i Bluetooth.',role:'Obsługuje wiele interfejsów i komunikację bezprzewodową.',pins:'Pinout zależy od konkretnej płytki.',tip:'GPIO zwykle pracują z logiką 3,3 V.'}
-);
 renderComponents('');
 
 
@@ -79,9 +65,12 @@ const projectGroups = [
  ['Sterowanie i automatyka',[['Przycisk steruje LED','Początkujący','Arduino','Arduino, przycisk, LED, rezystor','Odczytaj przycisk przez INPUT_PULLUP i steruj wyjściem.'],['Sterowanie przekaźnikiem','Średni','Arduino','Moduł przekaźnika, Arduino','Poznaj sterowanie niskonapięciowym obciążeniem.']]],
  ['Wyświetlacze i interfejsy',[['Komunikat na LCD 1602','Średni','Arduino','LCD 1602 z adapterem I²C','Wyświetl tekst i poznaj magistralę I²C.']]],
  ['Silniki i napędy',[['Serwo z potencjometrem','Średni','Arduino','Serwo SG90, potencjometr','Steruj położeniem serwa na podstawie odczytu analogowego.']]],
- ['Komunikacja i integracja',[['Odczyt danych UART','Rozszerzony','Arduino','Arduino i drugi moduł UART','Poznaj transmisję szeregową i wymianę danych.']]]
+ ['Komunikacja i integracja',[['Odczyt danych UART','Rozszerzony','Arduino','Arduino i drugi moduł UART','Poznaj transmisję szeregową i wymianę danych.']]],
+ ['Stacje pomiarowe',[['Mini stacja środowiskowa','Średni','Arduino','Arduino UNO, DHT11 lub LM35, LDR, płytka stykowa','Zbuduj układ do obserwacji temperatury i oświetlenia.']]]
 ];
 document.querySelector('#project-grid').innerHTML=projectGroups.map((group,index)=>'<section class="project-category"><div class="project-category-heading"><div><span class="curriculum-kicker">KATEGORIA '+String(index+1).padStart(2,'0')+'</span><h3>'+group[0]+'</h3></div><span>'+group[1].length+' projektów</span></div><div class="project-category-grid">'+group[1].map(item=>'<details class="project-card"><summary><span class="project-difficulty">'+item[1]+' · '+item[2]+'</span><h4>'+item[0]+'</h4><p>'+item[4]+'</p><span class="project-open">Zobacz szczegóły ＋</span></summary><div class="project-detail"><p><strong>Potrzebne elementy:</strong> '+item[3]+'</p><p>'+item[4]+'</p><p class="project-learning">Pracuj etapami: zaplanuj połączenia, sprawdź parametry, zbuduj układ i wykonaj pomiary.</p></div></details>').join('')+'</div></section>').join('');
+const projectCategoryCount = document.querySelector('#project-category-count');
+if (projectCategoryCount) projectCategoryCount.textContent = String(projectGroups.length);
 
 
 const ohmMode = document.querySelector('#ohm-mode');
@@ -159,13 +148,20 @@ const lessonStorageKey = 'elektronika-lab-lesson-progress-v1';
 function readLessonProgress(){try{const current=localStorage.getItem(lessonStorageKey);if(current)return JSON.parse(current);const legacy=JSON.parse(localStorage.getItem('elektronika-lab-progress-v2')||localStorage.getItem('elektronika-od-podstaw-progress-v1')||'{}'),migrated={};if(legacy.basics===true)for(let i=0;i<4;i++)migrated['basics-'+i]=true;if(legacy.arduino===true)for(let i=0;i<4;i++)migrated['arduino-'+i]=true;if(legacy.components===true)for(let i=0;i<4;i++)migrated['components-'+i]=true;if(legacy.design===true||legacy.practice===true||legacy.calculators===true)for(let i=0;i<4;i++)migrated['design-'+i]=true;if(Object.keys(migrated).length)localStorage.setItem(lessonStorageKey,JSON.stringify(migrated));return migrated}catch{return {}}}
 function writeLessonProgress(progress){try{localStorage.setItem(lessonStorageKey,JSON.stringify(progress));return true}catch{return false}}
 function renderLearningProgress(){
- const progress=readLessonProgress(),total=16,completed=Object.values(progress).filter(Boolean).length,pct=Math.round(completed/total*100);
+ const progress=readLessonProgress(),total=curriculumData.reduce((sum,path)=>sum+path.lessons.length,0),completed=Object.values(progress).filter(Boolean).length,pct=Math.round(completed/total*100);
  const label=document.querySelector('#learning-progress-label'),percent=document.querySelector('#learning-progress-percent'),bar=document.querySelector('#learning-progress-bar'),fill=document.querySelector('#learning-progress-fill'),note=document.querySelector('#learning-progress-note');
  if(label)label.textContent=completed+' z '+total+' lekcji';if(percent)percent.textContent=pct+'%';if(bar)bar.setAttribute('aria-valuenow',String(pct));if(fill)fill.style.width=pct+'%';
  if(note)note.textContent=completed===total?'Świetnie! Ukończyłeś wszystkie lekcje.':'Otwórz ścieżkę i oznacz każdą lekcję po jej przerobieniu.';
- learningSteps.forEach(id=>{const card=document.querySelector('[data-step-card="'+id+'"]'),status=document.querySelector('[data-step-status="'+id+'"]'),button=document.querySelector('[data-step-toggle="'+id+'"]');if(!card||!status||!button)return;const count=Object.keys(progress).filter(k=>k.startsWith(id+'-')&&progress[k]).length;status.textContent=count+' / 4 LEKCJI';card.classList.toggle('is-complete',count===4);button.textContent='Przejdź do lekcji';button.setAttribute('aria-pressed','false')});
+ learningSteps.forEach(id=>{const card=document.querySelector('[data-step-card="'+id+'"]'),status=document.querySelector('[data-step-status="'+id+'"]'),button=document.querySelector('[data-step-toggle="'+id+'"]');if(!card||!status||!button)return;const count=Object.keys(progress).filter(k=>k.startsWith(id+'-')&&progress[k]).length;const path=curriculumData.find(item=>item.id===id);const pathTotal=path?path.lessons.length:0;status.textContent=count+' / '+pathTotal+' LEKCJI';card.classList.toggle('is-complete',count===4);button.textContent='Przejdź do lekcji';button.setAttribute('aria-pressed','false')});
 }
-document.querySelectorAll('[data-step-toggle]').forEach(button=>button.addEventListener('click',()=>{const id=button.dataset.stepToggle;document.querySelector('#category-'+id)?.scrollIntoView({behavior:'smooth'});}));
+function openLearningPath(id){
+ const path=document.querySelector('#category-'+id);
+ if(!path)return;
+ const firstLesson=path.querySelector('.curriculum-lesson');
+ if(firstLesson)firstLesson.open=true;
+ (firstLesson||path).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-step-toggle]').forEach(button=>button.addEventListener('click',()=>openLearningPath(button.dataset.stepToggle)));
 
 const curriculumData = [
   {id:'basics',title:'Elektronika od podstaw',desc:'Napięcie, prąd, opór, moc, obwody i pomiary.',lessons:[['Wielkości elektryczne','Poznaj V, A, Ω i W oraz zależności między nimi.'],['Prawo Ohma','Oblicz napięcie, prąd i rezystancję.'],['Obwody szeregowe i równoległe','Zrozum, jak zmieniają się prąd i napięcie.'],['Pierwszy obwód LED','Zbuduj LED z rezystorem i sprawdź polaryzację.']]},
@@ -199,6 +195,7 @@ function renderCurriculum(){
  curriculumRoot.querySelectorAll('[data-lesson]').forEach(button=>button.addEventListener('click',()=>{const p=readLessonProgress(),key=button.dataset.lesson;p[key]=!p[key];if(writeLessonProgress(p)){renderCurriculum();renderLearningProgress()}else button.textContent='Nie udało się zapisać postępu'}));
 }
 renderCurriculum();renderLearningProgress();
+document.querySelectorAll('a[href^="#category-"]').forEach(link=>link.addEventListener('click',event=>{const id=link.getAttribute('href').slice('#category-'.length);if(document.querySelector('#category-'+id)){event.preventDefault();openLearningPath(id);}}));
 
 
 const bandData={black:['Czarny',0,'#202124'],brown:['Brązowy',1,'#795548'],red:['Czerwony',2,'#e53935'],orange:['Pomarańczowy',3,'#fb8c00'],yellow:['Żółty',4,'#fdd835'],green:['Zielony',5,'#43a047'],blue:['Niebieski',6,'#1e88e5'],violet:['Fioletowy',7,'#8e24aa'],gray:['Szary',8,'#9e9e9e'],white:['Biały',9,'#f5f5f5'],gold:['Złoty',-1,'#c49a36'],silver:['Srebrny',-2,'#b7bdc5']};
