@@ -36,7 +36,7 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-componentCatalog.push(
+components.push(
   {name:'Potencjometr',type:'Element regulacyjny',glyph:'◉',summary:'Reguluje napięcie na wyjściu suwaka.',role:'Działa jako regulowany dzielnik napięcia.',pins:'Dwa końce ścieżki oporowej i suwak.',tip:'Suwak można podłączyć do wejścia analogowego.'},
   {name:'Fotorezystor LDR',type:'Czujnik',glyph:'☼',summary:'Zmienia rezystancję zależnie od światła.',role:'Zwykle rezystancja maleje wraz ze wzrostem oświetlenia.',pins:'Nie ma polaryzacji; wymaga dzielnika napięcia.',tip:'Odczytuj napięcie z punktu środkowego dzielnika.'},
   {name:'Termistor NTC',type:'Czujnik',glyph:'℃',summary:'Zmniejsza rezystancję przy wzroście temperatury.',role:'Umożliwia pomiar temperatury w dzielniku napięcia.',pins:'Zwykle nie ma polaryzacji.',tip:'Do przeliczenia temperatury potrzebujesz parametrów modelu.'},
@@ -60,6 +60,17 @@ const ohmMode = document.querySelector('#ohm-mode');
 const ohmFormula = document.querySelector('#ohm-formula');
 const ohmResult = document.querySelector('#ohm-result');
 const ohmNote = document.querySelector('#ohm-note');
+
+
+const projectGroups = [
+ ['LED i oświetlenie',[['Pierwszy obwód LED','Początkujący','Bez Arduino','LED, rezystor 330 Ω, płytka stykowa','Zbuduj pierwszy obwód i sprawdź polaryzację diody.'],['Sygnalizator świetlny','Początkujący','Arduino','Arduino UNO, 3 LED, rezystory','Zaprogramuj sekwencję świateł.']]],
+ ['Czujniki i pomiary',[['Stacja temperatury','Średni','Arduino','Arduino, LM35 lub DHT11','Odczytaj temperaturę i wyświetl wynik w Serial Monitor.'],['Automatyczne światło','Średni','Arduino','LDR, rezystor, LED','Steruj diodą zależnie od oświetlenia.']]],
+ ['Sterowanie i automatyka',[['Przycisk steruje LED','Początkujący','Arduino','Arduino, przycisk, LED, rezystor','Odczytaj przycisk przez INPUT_PULLUP i steruj wyjściem.'],['Sterowanie przekaźnikiem','Średni','Arduino','Moduł przekaźnika, Arduino','Poznaj sterowanie niskonapięciowym obciążeniem.']]],
+ ['Wyświetlacze i interfejsy',[['Komunikat na LCD 1602','Średni','Arduino','LCD 1602 z adapterem I²C','Wyświetl tekst i poznaj magistralę I²C.']]],
+ ['Silniki i napędy',[['Serwo z potencjometrem','Średni','Arduino','Serwo SG90, potencjometr','Steruj położeniem serwa na podstawie odczytu analogowego.']]],
+ ['Komunikacja i integracja',[['Odczyt danych UART','Rozszerzony','Arduino','Arduino i drugi moduł UART','Poznaj transmisję szeregową i wymianę danych.']]]
+];
+document.querySelector('#project-grid').innerHTML=projectGroups.map((group,index)=>'<section class="project-category"><div class="project-category-heading"><div><span class="curriculum-kicker">KATEGORIA '+String(index+1).padStart(2,'0')+'</span><h3>'+group[0]+'</h3></div><span>'+group[1].length+' projektów</span></div><div class="project-category-grid">'+group[1].map(item=>'<details class="project-card"><summary><span class="project-difficulty">'+item[1]+' · '+item[2]+'</span><h4>'+item[0]+'</h4><p>'+item[4]+'</p><span class="project-open">Zobacz szczegóły ＋</span></summary><div class="project-detail"><p><strong>Potrzebne elementy:</strong> '+item[3]+'</p><p>'+item[4]+'</p><p class="project-learning">Pracuj etapami: zaplanuj połączenia, sprawdź parametry, zbuduj układ i wykonaj pomiary.</p></div></details>').join('')+'</div></section>').join('');
 
 function updateOhm() {
   const mode = ohmMode.value;
@@ -217,18 +228,18 @@ if (curriculumRoot) {
 const bandData = {
   black:['Czarny',0,'#202124'],brown:['Brązowy',1,'#795548'],red:['Czerwony',2,'#e53935'],orange:['Pomarańczowy',3,'#fb8c00'],yellow:['Żółty',4,'#fdd835'],green:['Zielony',5,'#43a047'],blue:['Niebieski',6,'#1e88e5'],violet:['Fioletowy',7,'#8e24aa'],gray:['Szary',8,'#9e9e9e'],white:['Biały',9,'#f5f5f5'],gold:['Złoty',-1,'#c49a36'],silver:['Srebrny',-2,'#b7bdc5']
 };
-const bandSelects=['band-1','band-2','band-multiplier','band-tolerance'];
-const bandOptions={ 'band-1':Object.keys(bandData).slice(0,10),'band-2':Object.keys(bandData).slice(0,10),'band-multiplier':Object.keys(bandData),'band-tolerance':['brown','red','green','blue','violet','gray','gold','silver'] };
+const bandSelects=['band-1','band-2','band-3','band-multiplier','band-tolerance'];
+const bandOptions={ 'band-1':Object.keys(bandData).slice(0,10),'band-2':Object.keys(bandData).slice(0,10),'band-3':Object.keys(bandData).slice(0,10),'band-multiplier':Object.keys(bandData),'band-tolerance':['brown','red','green','blue','violet','gray','gold','silver'] };
 bandSelects.forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=bandOptions[id].map(k=>'<option value="'+k+'">'+bandData[k][0]+'</option>').join('')});
 if(document.getElementById('band-1')){document.getElementById('band-1').value='brown';document.getElementById('band-2').value='black';document.getElementById('band-multiplier').value='red';document.getElementById('band-tolerance').value='gold';}
 function decodeResistor(){
- const count=Number(document.getElementById('band-count').value),keys=['band-1','band-2',...(count===5?['band-3']:[]),'band-multiplier','band-tolerance'].map(id=>document.getElementById(id)?.value).filter(Boolean);
+ const count=Number(document.getElementById('band-count').value);document.getElementById('third-band-label').hidden=count!==5;const keys=['band-1','band-2',...(count===5?['band-3']:[]),'band-multiplier','band-tolerance'].map(id=>document.getElementById(id)?.value).filter(Boolean);
  const digits=keys.slice(0,count===5?3:2).map(k=>bandData[k][1]),mult=keys[count===5?3:2],tol=keys[count===5?4:3],factor=mult==='gold'?.1:mult==='silver'?.01:Math.pow(10,bandData[mult][1]),base=Number(digits.join('')),value=base*factor;
  const fmt=n=>n>=1e6?(n/1e6)+' MΩ':n>=1e3?(n/1e3)+' kΩ':n+' Ω';
  document.getElementById('resistor-value').textContent=fmt(value)+' ±'+({brown:1,red:2,green:.5,blue:.25,violet:.1,gray:.05,gold:5,silver:10}[tol])+'%';
  document.getElementById('resistor-bands').innerHTML='<span class="resistor-body"></span>'+keys.map(k=>'<i style="--band:'+bandData[k][2]+'"></i>').join('');
 }
-['band-count',...bandSelects].forEach(id=>document.getElementById(id)?.addEventListener('change',decodeResistor));decodeResistor();
+['band-count',...bandSelects].forEach(id=>document.getElementById(id)?.addEventListener('change',decodeResistor));document.getElementById('band-3').value='red';decodeResistor();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('#main-nav');
