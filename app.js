@@ -111,8 +111,23 @@ const learningStorageKey = 'elektronika-lab-progress-v2';
 
 function readLearningProgress() {
   try {
-    const saved = JSON.parse(localStorage.getItem(learningStorageKey) || '{}');
-    return Object.fromEntries(learningSteps.map((step) => [step, saved[step] === true]));
+    const current = localStorage.getItem(learningStorageKey);
+    if (current) {
+      const saved = JSON.parse(current);
+      return Object.fromEntries(learningSteps.map((step) => [step, saved[step] === true]));
+    }
+
+    // Zachowaj postęp zapisany przez wcześniejszą wersję panelu.
+    const previous = JSON.parse(localStorage.getItem('elektronika-od-podstaw-progress-v1') || '{}');
+    const migrated = {
+      basics: previous.basics === true,
+      components: previous.components === true,
+      practice: previous.practice === true || previous.calculators === true
+    };
+    if (Object.values(migrated).some(Boolean)) {
+      localStorage.setItem(learningStorageKey, JSON.stringify(migrated));
+    }
+    return migrated;
   } catch (error) {
     return Object.fromEntries(learningSteps.map((step) => [step, false]));
   }
