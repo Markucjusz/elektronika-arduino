@@ -86,13 +86,13 @@ function updateOhm() {
   const labels = { voltage: ['Prąd (A)', 'Rezystancja (Ω)'], current: ['Napięcie (V)', 'Rezystancja (Ω)'], resistance: ['Napięcie (V)', 'Prąd (A)'] };
   document.querySelector('#ohm-first-label-text').textContent = labels[mode][0];
   document.querySelector('#ohm-second-label-text').textContent = labels[mode][1];
-  if (!Number.isFinite(first) || !Number.isFinite(second) || first <= 0 || second <= 0) {
-    ohmFormula.textContent = 'Wprowadź wartości większe od zera';
+  const result = ElectronikaCalculators.ohm(mode, first, second);
+  if (result === null) {
+    ohmFormula.textContent = 'Wartości muszą być większe od zera';
     ohmResult.textContent = '—';
     ohmNote.textContent = 'Obie wartości muszą być dodatnie.';
     return;
   }
-  const result = mode === 'voltage' ? first * second : first / second;
   const units = { voltage: 'V', current: 'A', resistance: 'Ω' };
   ohmFormula.textContent = mode === 'voltage' ? 'U = I × R' : mode === 'current' ? 'I = U ÷ R' : 'R = U ÷ I';
   ohmResult.textContent = Number(result.toPrecision(5)) + ' ' + units[mode];
@@ -103,19 +103,17 @@ function updateLed() {
   const supply = Number(document.querySelector('#led-voltage').value);
   const forward = Number(document.querySelector('#led-forward').value);
   const milliamps = Number(document.querySelector('#led-current').value);
+  const series = Number(document.querySelector('#led-series').value);
   const result = document.querySelector('#led-result');
   const note = document.querySelector('#led-note');
-  if (![supply, forward, milliamps].every(Number.isFinite) || supply <= forward || forward < 0 || milliamps <= 0) {
+  const calculated = ElectronikaCalculators.led(supply, forward, milliamps, series);
+  if (!calculated) {
     result.textContent = '—';
     note.textContent = 'Zasilanie musi być wyższe od napięcia LED, a prąd dodatni.';
     return;
   }
-  const current = milliamps / 1000;
-  const resistance = (supply - forward) / current;
-  const power = (supply - forward) * current;
-  const standard = [100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, 1000, 1200, 1500, 1800, 2200, 2700, 3300, 3900, 4700, 5600, 6800, 8200, 10000].find((value) => value >= resistance) || Math.ceil(resistance / 1000) * 1000;
-  result.textContent = Math.ceil(resistance) + ' Ω';
-  note.textContent = 'Najbliższy wyższy typowy: ' + standard + ' Ω. Moc: ' + power.toFixed(3) + ' W; wybierz element z zapasem.';
+  result.textContent = `${calculated.resistance.toFixed(0)} Ω`;
+  note.textContent = `Najbliższy wyższy typowy E${series}: ${calculated.standard} Ω. Moc: ${calculated.power.toFixed(3)} W; wybierz rezystor z zapasem mocy.`;
 }
 
 function updateDivider() {
@@ -124,19 +122,20 @@ function updateDivider() {
   const r2 = Number(document.querySelector('#divider-r2').value);
   const result = document.querySelector('#divider-result');
   const note = document.querySelector('#divider-note');
-  if (![voltage, r1, r2].every(Number.isFinite) || voltage < 0 || r1 <= 0 || r2 <= 0) {
+  const output = ElectronikaCalculators.divider(voltage, r1, r2);
+  if (output === null) {
     result.textContent = '—';
     note.textContent = 'Napięcie nie może być ujemne, a rezystory muszą być dodatnie.';
     return;
   }
-  const output = voltage * r2 / (r1 + r2);
-  result.textContent = output.toFixed(3) + ' V';
+  result.textContent = `${output.toFixed(3)} V`;
   note.textContent = 'Wynik idealny, bez obciążenia na wyjściu.';
 }
 
 ohmMode.addEventListener('change', updateOhm);
 document.querySelectorAll('#ohm-first, #ohm-second').forEach((input) => input.addEventListener('input', updateOhm));
 document.querySelectorAll('#led-voltage, #led-forward, #led-current').forEach((input) => input.addEventListener('input', updateLed));
+document.querySelector('#led-series').addEventListener('change', updateLed);
 document.querySelectorAll('#divider-voltage, #divider-r1, #divider-r2').forEach((input) => input.addEventListener('input', updateDivider));
 updateOhm();
 updateLed();

@@ -5,9 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101b2a">
   <meta name="description" content="Praktyczna akademia elektroniki i Arduino. Ucz się teorii, poznawaj komponenty, obliczaj i buduj własne układy.">
+  <meta name="keywords" content="elektronika, Arduino, prawo Ohma, rezystor, LED, dzielnik napięcia, kurs po polsku">
+  <meta name="author" content="Markucjusz">
+  <link rel="canonical" href="https://markucjusz.github.io/elektronika-arduino/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Elektronika Lab — ucz się, eksperymentuj, buduj">
+  <meta property="og:description" content="Praktyczna akademia elektroniki i Arduino: teoria, komponenty, kalkulatory i projekty.">
+  <meta property="og:url" content="https://markucjusz.github.io/elektronika-arduino/">
+  <meta property="og:image" content="https://markucjusz.github.io/elektronika-arduino/favicon.svg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Elektronika Lab">
+  <meta name="twitter:description" content="Praktyczna akademia elektroniki i Arduino po polsku.">
   <title>Elektronika Lab — ucz się, eksperymentuj, buduj</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="calculators.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -117,7 +130,7 @@
       <div class="section-heading"><div><p class="eyebrow">WARSZTAT OBLICZEŃ</p><h2>Policz, zanim<br>podłączysz<span class="heading-period">.</span></h2></div><p class="section-aside">Zmieniaj wartości i obserwuj wynik. Każdy kalkulator pokazuje wzór oraz krótką wskazówkę interpretacyjną.</p></div>
       <div class="calculator-grid">
         <article class="calculator-card"><div class="calc-heading"><span class="calc-icon">Ω</span><span class="calc-index">NARZĘDZIE 01</span></div><h3>Prawo Ohma</h3><p class="calc-description">Oblicz napięcie, prąd lub rezystancję.</p><label for="ohm-mode">Wybierz wielkość do obliczenia</label><select id="ohm-mode"><option value="voltage">Napięcie (V)</option><option value="current">Prąd (A)</option><option value="resistance">Rezystancja (Ω)</option></select><div class="field-row"><label class="field" id="ohm-first-label"><span id="ohm-first-label-text">Prąd (A)</span><input id="ohm-first" type="number" min="0" step="any" value="0.02"></label><label class="field" id="ohm-second-label"><span id="ohm-second-label-text">Rezystancja (Ω)</span><input id="ohm-second" type="number" min="0" step="any" value="220"></label></div><div class="result-box" aria-live="polite"><span id="ohm-formula">U = I × R</span><strong id="ohm-result">4.4 V</strong><small id="ohm-note">Wynik obliczenia z prawa Ohma.</small></div></article>
-        <article class="calculator-card calculator-featured"><div class="calc-heading"><span class="calc-icon">↗</span><span class="calc-index">NARZĘDZIE 02</span></div><h3>Rezystor do LED</h3><p class="calc-description">Dobierz rezystor ograniczający prąd diody.</p><div class="field-row"><label class="field">Zasilanie (V)<input id="led-voltage" type="number" min="0" step="any" value="5"></label><label class="field">Napięcie LED (V)<input id="led-forward" type="number" min="0" step="any" value="2"></label></div><label class="field">Prąd LED (mA)<input id="led-current" type="number" min="0" step="any" value="10"></label><div class="result-box" aria-live="polite"><span>R = (Uz − ULED) ÷ I</span><strong id="led-result">300 Ω</strong><small id="led-note">Wybierz najbliższy wyższy standardowy rezystor.</small></div></article>
+        <article class="calculator-card calculator-featured"><div class="calc-heading"><span class="calc-icon">↗</span><span class="calc-index">NARZĘDZIE 02</span></div><h3>Rezystor do LED</h3><p class="calc-description">Dobierz rezystor ograniczający prąd diody.</p><div class="field-row"><label class="field">Zasilanie (V)<input id="led-voltage" type="number" min="0" step="any" value="5"></label><label class="field">Napięcie LED (V)<input id="led-forward" type="number" min="0" step="any" value="2"></label></div><label class="field">Prąd LED (mA)<input id="led-current" type="number" min="0" step="any" value="10"></label><label for="led-series">Seria wartości</label><select id="led-series"><option value="24">E24</option><option value="12">E12</option></select><div class="result-box" aria-live="polite"><span>R = (Uz − ULED) ÷ I</span><strong id="led-result">300 Ω</strong><small id="led-note">Wybierz najbliższy wyższy standardowy rezystor.</small></div></article>
         <article class="calculator-card"><div class="calc-heading"><span class="calc-icon">◒</span><span class="calc-index">NARZĘDZIE 03</span></div><h3>Dzielnik napięcia</h3><p class="calc-description">Sprawdź napięcie wyjściowe dwóch rezystorów.</p><div class="field-row"><label class="field">Wejście (V)<input id="divider-voltage" type="number" min="0" step="any" value="5"></label><label class="field">R1 (Ω)<input id="divider-r1" type="number" min="0" step="any" value="10000"></label></div><label class="field">R2 (Ω)<input id="divider-r2" type="number" min="0" step="any" value="10000"></label><div class="result-box" aria-live="polite"><span>Uwy = Uwe × R2 ÷ (R1 + R2)</span><strong id="divider-result">2.500 V</strong><small id="divider-note">Wynik idealny, bez obciążenia wyjścia.</small></div></article>
       </div>
       <p class="calc-disclaimer">ⓘ Wyniki są teoretyczne. Uwzględnij tolerancję elementów, ich maksymalne parametry i warunki pracy.</p>
