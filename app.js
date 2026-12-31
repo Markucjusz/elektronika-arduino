@@ -138,7 +138,7 @@ updateDivider();
 
 const learningSteps = ['basics', 'arduino', 'components', 'design'];
 const lessonStorageKey = 'elektronika-lab-lesson-progress-v1';
-function readLessonProgress(){try{return JSON.parse(localStorage.getItem(lessonStorageKey)||'{}')}catch{return {}}}
+function readLessonProgress(){try{const current=localStorage.getItem(lessonStorageKey);if(current)return JSON.parse(current);const legacy=JSON.parse(localStorage.getItem('elektronika-lab-progress-v2')||localStorage.getItem('elektronika-od-podstaw-progress-v1')||'{}'),migrated={};if(legacy.basics===true)for(let i=0;i<4;i++)migrated['basics-'+i]=true;if(legacy.arduino===true)for(let i=0;i<4;i++)migrated['arduino-'+i]=true;if(legacy.components===true)for(let i=0;i<4;i++)migrated['components-'+i]=true;if(legacy.design===true||legacy.practice===true||legacy.calculators===true)for(let i=0;i<4;i++)migrated['design-'+i]=true;if(Object.keys(migrated).length)localStorage.setItem(lessonStorageKey,JSON.stringify(migrated));return migrated}catch{return {}}}
 function writeLessonProgress(progress){try{localStorage.setItem(lessonStorageKey,JSON.stringify(progress));return true}catch{return false}}
 function renderLearningProgress(){
  const progress=readLessonProgress(),total=16,completed=Object.values(progress).filter(Boolean).length,pct=Math.round(completed/total*100);
