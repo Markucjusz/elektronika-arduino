@@ -9,11 +9,11 @@ Otwórz `index.html` w nowoczesnej przeglądarce. Projekt nie wymaga instalowani
 ## Struktura platformy
 
 - **Ścieżka nauki** — trzy poziomy prowadzą bezpośrednio do odpowiadających im materiałów.
-- **Materiały edukacyjne** — cel lekcji, wyjaśnienie, przykład, zadanie praktyczne i sprawdzenie wiedzy.
-- **Encyklopedia** — wyszukiwane karty komponentów z rozwijanymi informacjami o roli, wyprowadzeniach i bezpiecznym użyciu.
+- **Materiały edukacyjne** — cztery ścieżki z lekcjami otwieranymi bezpośrednio z programu nauki.
+- **Encyklopedia** — rozbudowywany katalog komponentów, czujników, modułów i mikrokontrolerów.
 - **Kalkulatory** — prawo Ohma, rezystor LED i dzielnik napięcia.
-- **Projekty** — lista części, instrukcja krok po kroku i opis zdobywanych umiejętności.
-- **Postęp nauki** — lokalny zapis ukończonych modułów w `localStorage`.
+- **Projekty** — podział na kategorie tematyczne.
+- **Dekoder rezystora** — interaktywny odczyt kodu 4- i 5-paskowego.\n- **Postęp nauki** — lokalny zapis ukończonych modułów w `localStorage`.
 
 ## Prywatność i dane
 
