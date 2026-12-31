@@ -1,44 +1,31 @@
 const components = [
-  { name: 'Rezystor', type: 'ELEMENT PASYWNY', glyph: '▧', text: 'Ogranicza przepływ prądu i dzieli napięcie. Dobierz jego wartość z prawa Ohma.' },
-  { name: 'Dioda LED', type: 'PÓŁPRZEWODNIK', glyph: '▷', text: 'Świeci, gdy prąd płynie w kierunku przewodzenia. Potrzebuje rezystora ograniczającego prąd.' },
-  { name: 'Kondensator', type: 'ELEMENT PASYWNY', glyph: '║', text: 'Gromadzi ładunek elektryczny. Wygładza zmiany napięcia i może opóźniać sygnał.' },
-  { name: 'Dioda', type: 'PÓŁPRZEWODNIK', glyph: '▶|', text: 'Przewodzi prąd głównie w jednym kierunku. Zwróć uwagę na anodę i katodę.' },
-  { name: 'Tranzystor NPN', type: 'PÓŁPRZEWODNIK', glyph: '↗', text: 'Działa jak elektroniczny przełącznik lub wzmacniacz. Ma bazę, kolektor i emiter.' },
-  { name: 'Przycisk', type: 'ELEMENT WEJŚCIOWY', glyph: '○', text: 'Po naciśnięciu zwiera styki. Wejście cyfrowe Arduino wymaga stabilnego stanu logicznego.' }
+  { name: 'Rezystor', type: 'ELEMENT PASYWNY', glyph: '▧', summary: 'Ogranicza prąd i może tworzyć dzielnik napięcia.', role: 'Kontroluje prąd w obwodzie. Wartość podaje się w omach (Ω), a moc znamionową w watach (W).', pins: 'Nie ma polaryzacji — można go włączyć w dowolnym kierunku.', tip: 'Paski lub nadruk określają rezystancję i tolerancję. Zawsze sprawdź także dopuszczalną moc.' },
+  { name: 'Dioda LED', type: 'PÓŁPRZEWODNIK', glyph: '▷', summary: 'Zamienia energię elektryczną na światło.', role: 'Przewodzi prąd w kierunku przewodzenia i emituje światło. Wymaga ograniczenia prądu rezystorem.', pins: 'Anoda (+) jest zwykle dłuższą nóżką, katoda (−) krótszą. Płaska krawędź obudowy wskazuje katodę.', tip: 'Nie podłączaj LED bezpośrednio do źródła napięcia bez sprawdzenia prądu.' },
+  { name: 'Kondensator', type: 'ELEMENT PASYWNY', glyph: '║', summary: 'Przechowuje ładunek i pomaga stabilizować napięcie.', role: 'Filtruje zakłócenia, wygładza zmiany napięcia i może magazynować energię.', pins: 'Ceramiczne zwykle nie mają polaryzacji. Elektrolityczne mają biegun dodatni i ujemny.', tip: 'Sprawdź maksymalne napięcie pracy. Odwrotne podłączenie kondensatora elektrolitycznego jest niebezpieczne.' },
+  { name: 'Dioda', type: 'PÓŁPRZEWODNIK', glyph: '▶|', summary: 'Przewodzi prąd głównie w jednym kierunku.', role: 'Chroni układy przed odwrotną polaryzacją lub prostuje prąd przemienny — zależnie od typu.', pins: 'Pasek na obudowie najczęściej oznacza katodę.', tip: 'Sprawdź maksymalny prąd przewodzenia i napięcie wsteczne w dokumentacji.' },
+  { name: 'Tranzystor NPN', type: 'PÓŁPRZEWODNIK', glyph: '↗', summary: 'Może działać jako przełącznik lub wzmacniacz.', role: 'Ma trzy wyprowadzenia: bazę, kolektor i emiter. Niewielki prąd bazy steruje większym prądem kolektora.', pins: 'Układ wyprowadzeń zależy od modelu i obudowy — sprawdź kartę katalogową.', tip: 'Do sterowania obciążeniem dobierz rezystor bazy i pamiętaj o limicie prądu.' },
+  { name: 'Przycisk', type: 'ELEMENT WEJŚCIOWY', glyph: '○', summary: 'Pozwala użytkownikowi zmienić stan wejścia.', role: 'Po naciśnięciu zwiera styki. W Arduino może być odczytywany przez wejście cyfrowe.', pins: 'Typowy przycisk tact ma po dwa zwarte wewnętrznie wyprowadzenia po każdej stronie.', tip: 'Użyj INPUT_PULLUP lub zewnętrznego rezystora podciągającego, aby uniknąć pływającego wejścia.' }
 ];
 
 const projects = [
-  { name: 'LED z rezystorem', level: 'PODSTAWOWY · BEZ ARDUINO', glyph: '✳', description: 'Zbuduj pierwszy obwód, poznaj polaryzację LED i dobierz rezystor.', skills: 'LED · REZYSTOR · PRAWO OHMA' },
-  { name: 'Przycisk i dioda', level: 'PODSTAWOWY · ARDUINO', glyph: '⌁', description: 'Odczytaj stan przycisku i steruj diodą z poziomu programu.', skills: 'WEJŚCIE CYFROWE · IF · PINY I/O' },
-  { name: 'Sygnalizator świetlny', level: 'PODSTAWOWY · ARDUINO', glyph: '◉', description: 'Zaprogramuj sekwencję świateł i poznaj opóźnienia w programie.', skills: 'LED RGB · CZAS · SEKWENCJE' }
+  { name: 'LED z rezystorem', level: 'START · BEZ ARDUINO', glyph: '✳', description: 'Zbuduj pierwszy obwód i sprawdź, jak rezystor chroni diodę.', parts: 'Dioda LED, rezystor 330 Ω, płytka stykowa, przewody i źródło 5 V.', steps: ['Odłącz zasilanie i umieść LED na płytce stykowej.', 'Połącz anodę LED z rezystorem 330 Ω.', 'Połącz drugi koniec rezystora z dodatnim biegunem 5 V, a katodę z GND.', 'Sprawdź polaryzację i dopiero wtedy włącz zasilanie.'], learn: 'Polaryzacja, połączenie szeregowe i prawo Ohma.' },
+  { name: 'Przycisk steruje LED', level: 'ARDUINO · WEJŚCIA I WYJŚCIA', glyph: '⌁', description: 'Odczytaj stan przycisku i steruj diodą z poziomu programu.', parts: 'Arduino UNO, przycisk, LED, rezystor 220–330 Ω i przewody.', steps: ['Podłącz przycisk między pin 2 i GND.', 'Podłącz LED z rezystorem do pinu 13 i GND (lub użyj wbudowanej LED).', 'W programie ustaw pin 2 jako INPUT_PULLUP, a pin LED jako OUTPUT.', 'Wgraj kod z lekcji i sprawdź reakcję na naciśnięcie.'], learn: 'Wejścia cyfrowe, INPUT_PULLUP i instrukcja warunkowa.' },
+  { name: 'Czujnik temperatury', level: 'ARDUINO · ODCZYT DANYCH', glyph: '◉', description: 'Zamień sygnał czujnika na wartość, którą można odczytać w programie.', parts: 'Arduino UNO, czujnik temperatury zgodny z modułem, przewody i dokumentacja czujnika.', steps: ['Zidentyfikuj dokładny model czujnika i jego wyprowadzenia.', 'Sprawdź napięcie zasilania oraz sposób komunikacji.', 'Podłącz zasilanie, masę i sygnał zgodnie z dokumentacją.', 'Odczytaj dane i porównaj wynik z temperaturą otoczenia.'], learn: 'Pomiary, sygnały analogowe lub cyfrowe i dokumentacja.' }
 ];
 
 const componentGrid = document.querySelector('#component-grid');
 const noResults = document.querySelector('#no-results');
 const searchInput = document.querySelector('#component-search');
 
-function renderComponents(query = '') {
-  const normalized = query.trim().toLocaleLowerCase('pl');
-  const matches = components.filter((item) => `${item.name} ${item.type} ${item.text}`.toLocaleLowerCase('pl').includes(normalized));
-  componentGrid.innerHTML = matches.map((item) => `
-    <article class="component-card">
-      <div class="component-top"><span class="component-glyph" aria-hidden="true">${item.glyph}</span><span class="component-tag">${item.type}</span></div>
-      <h3>${item.name}</h3>
-      <p>${item.text}</p>
-    </article>
-  `).join('');
+function renderComponents(query) {
+  const normalized = (query || '').trim().toLocaleLowerCase('pl');
+  const matches = components.filter((item) => [item.name, item.type, item.summary, item.role].join(' ').toLocaleLowerCase('pl').includes(normalized));
+  componentGrid.innerHTML = matches.map((item) => '<details class="component-card"><summary><span class="component-glyph" aria-hidden="true">' + item.glyph + '</span><span class="component-title"><span class="component-tag">' + item.type + '</span><strong>' + item.name + '</strong><small>' + item.summary + '</small></span><span class="expand-mark" aria-hidden="true">＋</span></summary><div class="component-detail"><p>' + item.role + '</p><p><strong>Wyprowadzenia:</strong> ' + item.pins + '</p><p><strong>Wskazówka:</strong> ' + item.tip + '</p></div></details>').join('');
   noResults.hidden = matches.length > 0;
 }
 
 function renderProjects() {
-  document.querySelector('#project-grid').innerHTML = projects.map((project) => `
-    <article class="project-card">
-      <div class="project-top"><span class="project-art" aria-hidden="true">${project.glyph}</span><span class="project-difficulty">${project.level}</span></div>
-      <h3>${project.name}</h3>
-      <p>${project.description}</p>
-      <span class="project-skills">${project.skills}</span>
-    </article>
-  `).join('');
+  document.querySelector('#project-grid').innerHTML = projects.map((project, index) => '<details class="project-card"><summary><div class="project-top"><span class="project-art">' + project.glyph + '</span><span class="project-difficulty">' + project.level + '</span></div><h3>' + project.name + '</h3><p>' + project.description + '</p><span class="project-open">Instrukcja projektu <b>＋</b></span></summary><div class="project-detail"><p><strong>Potrzebne części:</strong> ' + project.parts + '</p><h4>Kolejność pracy</h4><ol>' + project.steps.map((step) => '<li>' + step + '</li>').join('') + '</ol><p class="project-learning"><strong>Czego się nauczysz:</strong> ' + project.learn + '</p></div></details>').join('');
 }
 
 searchInput.addEventListener('input', (event) => renderComponents(event.target.value));
@@ -48,12 +35,10 @@ document.addEventListener('keydown', (event) => {
     searchInput.focus();
   }
 });
-renderComponents();
+renderComponents('');
 renderProjects();
 
 const ohmMode = document.querySelector('#ohm-mode');
-const ohmFirstLabel = document.querySelector('#ohm-first-label');
-const ohmSecondLabel = document.querySelector('#ohm-second-label');
 const ohmFormula = document.querySelector('#ohm-formula');
 const ohmResult = document.querySelector('#ohm-result');
 const ohmNote = document.querySelector('#ohm-note');
@@ -62,23 +47,19 @@ function updateOhm() {
   const mode = ohmMode.value;
   const first = Number(document.querySelector('#ohm-first').value);
   const second = Number(document.querySelector('#ohm-second').value);
-  const labels = {
-    voltage: ['Prąd (A)', 'Rezystancja (Ω)'],
-    current: ['Napięcie (V)', 'Rezystancja (Ω)'],
-    resistance: ['Napięcie (V)', 'Prąd (A)']
-  };
+  const labels = { voltage: ['Prąd (A)', 'Rezystancja (Ω)'], current: ['Napięcie (V)', 'Rezystancja (Ω)'], resistance: ['Napięcie (V)', 'Prąd (A)'] };
   document.querySelector('#ohm-first-label-text').textContent = labels[mode][0];
   document.querySelector('#ohm-second-label-text').textContent = labels[mode][1];
   if (!Number.isFinite(first) || !Number.isFinite(second) || first <= 0 || second <= 0) {
-    ohmFormula.textContent = 'Wartości muszą być większe od zera';
+    ohmFormula.textContent = 'Wprowadź wartości większe od zera';
     ohmResult.textContent = '—';
-    ohmNote.textContent = 'Wprowadź dodatnie wartości.';
+    ohmNote.textContent = 'Obie wartości muszą być dodatnie.';
     return;
   }
-  const result = mode === 'voltage' ? first * second : mode === 'current' ? first / second : first / second;
+  const result = mode === 'voltage' ? first * second : first / second;
   const units = { voltage: 'V', current: 'A', resistance: 'Ω' };
-  ohmFormula.textContent = mode === 'voltage' ? 'V = I × R' : mode === 'current' ? 'I = V ÷ R' : 'R = V ÷ I';
-  ohmResult.textContent = `${Number(result.toPrecision(5))} ${units[mode]}`;
+  ohmFormula.textContent = mode === 'voltage' ? 'U = I × R' : mode === 'current' ? 'I = U ÷ R' : 'R = U ÷ I';
+  ohmResult.textContent = Number(result.toPrecision(5)) + ' ' + units[mode];
   ohmNote.textContent = Number.isFinite(result) ? 'Wynik obliczenia z prawa Ohma.' : 'Sprawdź wprowadzone wartości.';
 }
 
@@ -96,9 +77,9 @@ function updateLed() {
   const current = milliamps / 1000;
   const resistance = (supply - forward) / current;
   const power = (supply - forward) * current;
-  const standard = [100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, 1000, 1200, 1500, 1800, 2200, 2700, 3300, 3900, 4700, 5600, 6800, 8200, 10000].find((value) => value >= resistance) ?? Math.ceil(resistance / 1000) * 1000;
-  result.textContent = `${resistance.toFixed(0)} Ω`;
-  note.textContent = `Najbliższy wyższy typowy: ${standard} Ω. Moc: ${power.toFixed(3)} W; wybierz rezystor z zapasem mocy.`;
+  const standard = [100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, 1000, 1200, 1500, 1800, 2200, 2700, 3300, 3900, 4700, 5600, 6800, 8200, 10000].find((value) => value >= resistance) || Math.ceil(resistance / 1000) * 1000;
+  result.textContent = Math.ceil(resistance) + ' Ω';
+  note.textContent = 'Najbliższy wyższy typowy: ' + standard + ' Ω. Moc: ' + power.toFixed(3) + ' W; wybierz element z zapasem.';
 }
 
 function updateDivider() {
@@ -113,7 +94,7 @@ function updateDivider() {
     return;
   }
   const output = voltage * r2 / (r1 + r2);
-  result.textContent = `${output.toFixed(3)} V`;
+  result.textContent = output.toFixed(3) + ' V';
   note.textContent = 'Wynik idealny, bez obciążenia na wyjściu.';
 }
 
@@ -124,6 +105,60 @@ document.querySelectorAll('#divider-voltage, #divider-r1, #divider-r2').forEach(
 updateOhm();
 updateLed();
 updateDivider();
+
+const learningSteps = ['basics', 'components', 'practice'];
+const learningStorageKey = 'elektronika-lab-progress-v2';
+
+function readLearningProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(learningStorageKey) || '{}');
+    return Object.fromEntries(learningSteps.map((step) => [step, saved[step] === true]));
+  } catch (error) {
+    return Object.fromEntries(learningSteps.map((step) => [step, false]));
+  }
+}
+
+function renderLearningProgress() {
+  const progress = readLearningProgress();
+  const completed = learningSteps.filter((step) => progress[step]).length;
+  const percent = Math.round(completed / learningSteps.length * 100);
+  const label = document.querySelector('#learning-progress-label');
+  const percentLabel = document.querySelector('#learning-progress-percent');
+  const bar = document.querySelector('#learning-progress-bar');
+  const fill = document.querySelector('#learning-progress-fill');
+  const note = document.querySelector('#learning-progress-note');
+  label.textContent = completed + ' z ' + learningSteps.length + ' modułów';
+  percentLabel.textContent = percent + '%';
+  bar.setAttribute('aria-valuenow', String(percent));
+  fill.style.width = percent + '%';
+  note.textContent = completed === learningSteps.length ? 'Świetna robota — ukończyłeś wszystkie moduły startowe.' : 'Wybierz moduł, otwórz lekcję i oznacz ją jako ukończoną po przerobieniu materiału.';
+  learningSteps.forEach((step) => {
+    const done = progress[step];
+    const card = document.querySelector('[data-step-card="' + step + '"]');
+    const status = document.querySelector('[data-step-status="' + step + '"]');
+    const button = document.querySelector('[data-step-toggle="' + step + '"]');
+    card.classList.toggle('is-complete', done);
+    status.textContent = done ? 'UKOŃCZONO' : 'DO ROZPOCZĘCIA';
+    button.textContent = done ? 'Cofnij ukończenie modułu' : 'Oznacz moduł jako ukończony';
+    button.setAttribute('aria-pressed', String(done));
+  });
+}
+
+document.querySelectorAll('[data-step-toggle]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const step = button.dataset.stepToggle;
+    if (!learningSteps.includes(step)) return;
+    const progress = readLearningProgress();
+    progress[step] = !progress[step];
+    try {
+      localStorage.setItem(learningStorageKey, JSON.stringify(progress));
+      renderLearningProgress();
+    } catch (error) {
+      document.querySelector('#learning-progress-note').textContent = 'Przeglądarka zablokowała zapis. Postęp nie zostanie zachowany po odświeżeniu.';
+    }
+  });
+});
+renderLearningProgress();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('#main-nav');
@@ -149,73 +184,9 @@ document.addEventListener('keydown', (event) => {
   }
 });
 window.addEventListener('resize', () => {
-  if (window.innerWidth > 650 && mainNav.classList.contains('is-open')) {
+  if (window.innerWidth > 720 && mainNav.classList.contains('is-open')) {
     menuToggle.setAttribute('aria-expanded', 'false');
     menuToggle.setAttribute('aria-label', 'Otwórz menu');
     mainNav.classList.remove('is-open');
   }
 });
-
-
-// Lokalny postęp nauki — dane pozostają wyłącznie w przeglądarce użytkownika.
-const learningSteps = ['basics', 'components', 'calculators'];
-const learningStorageKey = 'elektronika-od-podstaw-progress-v1';
-
-function readLearningProgress() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(learningStorageKey) || '{}');
-    return Object.fromEntries(learningSteps.map((step) => [step, saved[step] === true]));
-  } catch {
-    return Object.fromEntries(learningSteps.map((step) => [step, false]));
-  }
-}
-
-function renderLearningProgress() {
-  const progress = readLearningProgress();
-  const completed = learningSteps.filter((step) => progress[step]).length;
-  const percent = Math.round((completed / learningSteps.length) * 100);
-  const label = document.querySelector('#learning-progress-label');
-  const percentLabel = document.querySelector('#learning-progress-percent');
-  const bar = document.querySelector('#learning-progress-bar');
-  const fill = document.querySelector('#learning-progress-fill');
-  const note = document.querySelector('#learning-progress-note');
-
-  if (!label || !percentLabel || !bar || !fill || !note) return;
-  label.textContent = `${completed} z ${learningSteps.length} etapów`;
-  percentLabel.textContent = `${percent}%`;
-  bar.setAttribute('aria-valuenow', String(percent));
-  fill.style.width = `${percent}%`;
-  note.textContent = completed === learningSteps.length
-    ? 'Świetna robota! Ukończyłeś wszystkie etapy wprowadzające.'
-    : 'Zacznij od dowolnego etapu. Możesz wracać i zmieniać status.';
-
-  learningSteps.forEach((step) => {
-    const done = progress[step];
-    const card = document.querySelector(`[data-step-card="${step}"]`);
-    const status = document.querySelector(`[data-step-status="${step}"]`);
-    const button = document.querySelector(`[data-step-toggle="${step}"]`);
-    if (!card || !status || !button) return;
-    card.classList.toggle('is-complete', done);
-    status.textContent = done ? 'UKOŃCZONO' : 'DO ZROBIENIA';
-    button.textContent = done ? 'Cofnij ukończenie' : 'Oznacz jako ukończone';
-    button.setAttribute('aria-pressed', String(done));
-  });
-}
-
-document.querySelectorAll('[data-step-toggle]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const step = button.dataset.stepToggle;
-    if (!learningSteps.includes(step)) return;
-    const progress = readLearningProgress();
-    progress[step] = !progress[step];
-    try {
-      localStorage.setItem(learningStorageKey, JSON.stringify(progress));
-      renderLearningProgress();
-    } catch {
-      const note = document.querySelector('#learning-progress-note');
-      if (note) note.textContent = 'Przeglądarka zablokowała zapis. Postęp nie został zachowany po odświeżeniu.';
-    }
-  });
-});
-
-renderLearningProgress();
