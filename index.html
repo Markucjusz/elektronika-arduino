@@ -5,9 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f4f6f2">
     <meta name="description" content="Ucz się elektroniki od podstaw: poznaj komponenty, korzystaj z kalkulatorów i buduj projekty z Arduino.">
+    <meta name="keywords" content="elektronika, Arduino, prawo Ohma, rezystor, LED, dzielnik napięcia, kurs po polsku">
+    <meta name="author" content="Markucjusz">
+    <link rel="canonical" href="https://markucjusz.github.io/elektronika-arduino/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:title" content="Elektronika od podstaw — ucz się, licz, buduj">
+    <meta property="og:description" content="Polski kurs elektroniki i Arduino: teoria, encyklopedia komponentów, kalkulatory i projekty od podstaw.">
+    <meta property="og:url" content="https://markucjusz.github.io/elektronika-arduino/">
+    <meta property="og:image" content="https://markucjusz.github.io/elektronika-arduino/favicon.svg">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Elektronika od podstaw">
+    <meta name="twitter:description" content="Interaktywny kurs elektroniki i Arduino po polsku.">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "Elektronika od podstaw",
+        "description": "Polski kurs elektroniki i Arduino z kalkulatorami i projektami.",
+        "url": "https://markucjusz.github.io/elektronika-arduino/",
+        "inLanguage": "pl"
+      }
+    </script>
     <title>Elektronika od podstaw — ucz się, licz, buduj</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <script src="calculators.js" defer></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -134,6 +157,8 @@
               <label class="field">Napięcie LED (V)<input id="led-forward" type="number" min="0" step="any" value="2"></label>
             </div>
             <label class="field">Prąd LED (mA)<input id="led-current" type="number" min="0" step="any" value="10"></label>
+            <label for="led-series">Seria wartości</label>
+            <select id="led-series"><option value="24">E24</option><option value="12">E12</option></select>
             <div class="result-box" aria-live="polite"><span>R = (Vzasilania − VLED) ÷ I</span><strong id="led-result">300 Ω</strong><small id="led-note">Moc rezystora: 0.03 W. Wybierz co najmniej 0.125 W.</small></div>
           </article>
 
@@ -158,6 +183,17 @@
           <p class="section-aside">Zacznij od prostego obwodu, a potem dodawaj kolejne elementy. Każdy projekt to nowa umiejętność.</p>
         </div>
         <div id="project-grid" class="project-grid"></div>
+        <dialog id="project-dialog" class="project-dialog" aria-labelledby="project-dialog-title">
+          <button id="project-dialog-close" class="dialog-close" type="button" aria-label="Zamknij instrukcję">×</button>
+          <p id="project-dialog-level" class="eyebrow"></p>
+          <h2 id="project-dialog-title"></h2>
+          <p id="project-dialog-description"></p>
+          <h3>Potrzebne elementy</h3>
+          <ul id="project-dialog-parts"></ul>
+          <h3>Kolejne kroki</h3>
+          <ol id="project-dialog-steps"></ol>
+          <pre id="project-dialog-code" hidden><code></code></pre>
+        </dialog>
       </section>
 
       <section class="safety-banner">

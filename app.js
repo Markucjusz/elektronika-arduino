@@ -8,9 +8,60 @@ const components = [
 ];
 
 const projects = [
-  { name: 'LED z rezystorem', level: 'PODSTAWOWY · BEZ ARDUINO', glyph: '✳', description: 'Zbuduj pierwszy obwód, poznaj polaryzację LED i dobierz rezystor.', skills: 'LED · REZYSTOR · PRAWO OHMA' },
-  { name: 'Przycisk i dioda', level: 'PODSTAWOWY · ARDUINO', glyph: '⌁', description: 'Odczytaj stan przycisku i steruj diodą z poziomu programu.', skills: 'WEJŚCIE CYFROWE · IF · PINY I/O' },
-  { name: 'Sygnalizator świetlny', level: 'PODSTAWOWY · ARDUINO', glyph: '◉', description: 'Zaprogramuj sekwencję świateł i poznaj opóźnienia w programie.', skills: 'LED RGB · CZAS · SEKWENCJE' }
+  {
+    name: 'LED z rezystorem',
+    level: 'PODSTAWOWY · BEZ ARDUINO',
+    glyph: '✳',
+    description: 'Zbuduj pierwszy obwód, poznaj polaryzację LED i dobierz rezystor.',
+    skills: 'LED · REZYSTOR · PRAWO OHMA',
+    parts: ['1 × LED', '1 × rezystor 220–330 Ω', 'Zasilacz 5 V', 'Płytka stykowa i przewody'],
+    steps: ['Oblicz rezystor dla napięcia zasilania i typu LED.', 'Podłącz dłuższą nóżkę LED (anodę) przez rezystor do plusa.', 'Podłącz krótszą nóżkę LED (katodę) do minusa.', 'Połącz zasilanie dopiero po sprawdzeniu polaryzacji.']
+  },
+  {
+    name: 'Przycisk i dioda',
+    level: 'PODSTAWOWY · ARDUINO',
+    glyph: '⌁',
+    description: 'Odczytaj stan przycisku i steruj diodą z poziomu programu.',
+    skills: 'WEJŚCIE CYFROWE · IF · PINY I/O',
+    parts: ['Płytka Arduino', '1 × przycisk', '1 × LED i rezystor 220 Ω', 'Płytka stykowa i przewody'],
+    steps: ['Podłącz przycisk do pinu 2 i masy z włączonym trybem INPUT_PULLUP.', 'Podłącz LED przez rezystor do pinu 13 i masę.', 'Wgraj szkic, naciskaj przycisk i obserwuj stan diody.', 'Nie dotykaj obwodu podczas podłączania zasilania.'],
+    code: `const int buttonPin = 2;
+const int ledPin = 13;
+
+void setup() {
+  pinMode(buttonPin, INPUT_PULLUP);
+  pinMode(ledPin, OUTPUT);
+}
+
+void loop() {
+  bool pressed = digitalRead(buttonPin) == LOW;
+  digitalWrite(ledPin, pressed ? HIGH : LOW);
+}`
+  },
+  {
+    name: 'Sygnalizator świetlny',
+    level: 'PODSTAWOWY · ARDUINO',
+    glyph: '◉',
+    description: 'Zaprogramuj sekwencję świateł i poznaj opóźnienia w programie.',
+    skills: 'LED RGB · CZAS · SEKWENCJE',
+    parts: ['Płytka Arduino', '3 × LED', '3 × rezystor 220 Ω', 'Płytka stykowa i przewody'],
+    steps: ['Podłącz czerwony LED do pinu 8, żółty do 9 i zielony do 10.', 'Każdą katodę LED podłącz przez wspólną masę.', 'Wgraj sekwencję i sprawdź czas działania każdej diody.', 'Dostosuj opóźnienia do własnego projektu.'],
+    code: `const int red = 8;
+const int yellow = 9;
+const int green = 10;
+
+void setup() {
+  pinMode(red, OUTPUT);
+  pinMode(yellow, OUTPUT);
+  pinMode(green, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(red, HIGH); delay(1000); digitalWrite(red, LOW);
+  digitalWrite(yellow, HIGH); delay(500); digitalWrite(yellow, LOW);
+  digitalWrite(green, HIGH); delay(1000); digitalWrite(green, LOW);
+}`
+  }
 ];
 
 const componentGrid = document.querySelector('#component-grid');
@@ -37,6 +88,7 @@ function renderProjects() {
       <h3>${project.name}</h3>
       <p>${project.description}</p>
       <span class="project-skills">${project.skills}</span>
+      <button class="project-open" type="button" data-project="${projects.indexOf(project)}">Zobacz instrukcję <span aria-hidden="true">↗</span></button>
     </article>
   `).join('');
 }
@@ -69,13 +121,13 @@ function updateOhm() {
   };
   document.querySelector('#ohm-first-label-text').textContent = labels[mode][0];
   document.querySelector('#ohm-second-label-text').textContent = labels[mode][1];
-  if (!Number.isFinite(first) || !Number.isFinite(second) || first <= 0 || second <= 0) {
+  const result = ElectronikaCalculators.ohm(mode, first, second);
+  if (result === null) {
     ohmFormula.textContent = 'Wartości muszą być większe od zera';
     ohmResult.textContent = '—';
     ohmNote.textContent = 'Wprowadź dodatnie wartości.';
     return;
   }
-  const result = mode === 'voltage' ? first * second : mode === 'current' ? first / second : first / second;
   const units = { voltage: 'V', current: 'A', resistance: 'Ω' };
   ohmFormula.textContent = mode === 'voltage' ? 'V = I × R' : mode === 'current' ? 'I = V ÷ R' : 'R = V ÷ I';
   ohmResult.textContent = `${Number(result.toPrecision(5))} ${units[mode]}`;
@@ -86,19 +138,17 @@ function updateLed() {
   const supply = Number(document.querySelector('#led-voltage').value);
   const forward = Number(document.querySelector('#led-forward').value);
   const milliamps = Number(document.querySelector('#led-current').value);
+  const series = Number(document.querySelector('#led-series').value);
   const result = document.querySelector('#led-result');
   const note = document.querySelector('#led-note');
-  if (![supply, forward, milliamps].every(Number.isFinite) || supply <= forward || forward < 0 || milliamps <= 0) {
+  const calculated = ElectronikaCalculators.led(supply, forward, milliamps, series);
+  if (!calculated) {
     result.textContent = '—';
     note.textContent = 'Zasilanie musi być wyższe od napięcia LED, a prąd dodatni.';
     return;
   }
-  const current = milliamps / 1000;
-  const resistance = (supply - forward) / current;
-  const power = (supply - forward) * current;
-  const standard = [100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, 1000, 1200, 1500, 1800, 2200, 2700, 3300, 3900, 4700, 5600, 6800, 8200, 10000].find((value) => value >= resistance) ?? Math.ceil(resistance / 1000) * 1000;
-  result.textContent = `${resistance.toFixed(0)} Ω`;
-  note.textContent = `Najbliższy wyższy typowy: ${standard} Ω. Moc: ${power.toFixed(3)} W; wybierz rezystor z zapasem mocy.`;
+  result.textContent = `${calculated.resistance.toFixed(0)} Ω`;
+  note.textContent = `Najbliższy wyższy typowy E${series}: ${calculated.standard} Ω. Moc: ${calculated.power.toFixed(3)} W; wybierz rezystor z zapasem mocy.`;
 }
 
 function updateDivider() {
@@ -107,12 +157,12 @@ function updateDivider() {
   const r2 = Number(document.querySelector('#divider-r2').value);
   const result = document.querySelector('#divider-result');
   const note = document.querySelector('#divider-note');
-  if (![voltage, r1, r2].every(Number.isFinite) || voltage < 0 || r1 <= 0 || r2 <= 0) {
+  const output = ElectronikaCalculators.divider(voltage, r1, r2);
+  if (output === null) {
     result.textContent = '—';
     note.textContent = 'Napięcie nie może być ujemne, a rezystory muszą być dodatnie.';
     return;
   }
-  const output = voltage * r2 / (r1 + r2);
   result.textContent = `${output.toFixed(3)} V`;
   note.textContent = 'Wynik idealny, bez obciążenia na wyjściu.';
 }
@@ -120,6 +170,7 @@ function updateDivider() {
 ohmMode.addEventListener('change', updateOhm);
 document.querySelectorAll('#ohm-first, #ohm-second').forEach((input) => input.addEventListener('input', updateOhm));
 document.querySelectorAll('#led-voltage, #led-forward, #led-current').forEach((input) => input.addEventListener('input', updateLed));
+document.querySelector('#led-series').addEventListener('change', updateLed);
 document.querySelectorAll('#divider-voltage, #divider-r1, #divider-r2').forEach((input) => input.addEventListener('input', updateDivider));
 updateOhm();
 updateLed();
@@ -154,4 +205,27 @@ window.addEventListener('resize', () => {
     menuToggle.setAttribute('aria-label', 'Otwórz menu');
     mainNav.classList.remove('is-open');
   }
+});
+
+const projectDialog = document.querySelector('#project-dialog');
+const projectDialogClose = document.querySelector('#project-dialog-close');
+
+document.querySelector('#project-grid').addEventListener('click', (event) => {
+  const button = event.target.closest('[data-project]');
+  if (!button) return;
+  const project = projects[Number(button.dataset.project)];
+  document.querySelector('#project-dialog-level').textContent = project.level;
+  document.querySelector('#project-dialog-title').textContent = project.name;
+  document.querySelector('#project-dialog-description').textContent = project.description;
+  document.querySelector('#project-dialog-parts').innerHTML = project.parts.map((part) => `<li>${part}</li>`).join('');
+  document.querySelector('#project-dialog-steps').innerHTML = project.steps.map((step) => `<li>${step}</li>`).join('');
+  const code = document.querySelector('#project-dialog-code');
+  code.hidden = !project.code;
+  code.querySelector('code').textContent = project.code || '';
+  projectDialog.showModal();
+});
+
+projectDialogClose.addEventListener('click', () => projectDialog.close());
+projectDialog.addEventListener('click', (event) => {
+  if (event.target === projectDialog) projectDialog.close();
 });
