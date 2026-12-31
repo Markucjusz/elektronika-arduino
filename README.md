@@ -8,12 +8,12 @@ Otwórz `index.html` w nowoczesnej przeglądarce. Projekt nie wymaga instalowani
 
 ## Struktura platformy
 
-- **Ścieżka nauki** — trzy poziomy prowadzą bezpośrednio do odpowiadających im materiałów.
+- **Ścieżka nauki** — cztery ścieżki: podstawy elektroniki, Arduino, komponenty i projektowanie układów.
 - **Materiały edukacyjne** — cztery ścieżki z lekcjami otwieranymi bezpośrednio z programu nauki.
 - **Encyklopedia** — rozbudowywany katalog komponentów, czujników, modułów i mikrokontrolerów.
 - **Kalkulatory** — prawo Ohma, rezystor LED i dzielnik napięcia.
 - **Projekty** — podział na kategorie tematyczne.
-- **Dekoder rezystora** — interaktywny odczyt kodu 4- i 5-paskowego.\n- **Postęp nauki** — lokalny zapis ukończonych modułów w `localStorage`.
+- **Dekoder rezystora** — interaktywny odczyt kodu 4- i 5-paskowego.\n- **Dekoder rezystora** — interaktywny odczyt kodu 4- i 5-paskowego.\n- **Postęp nauki** — lokalny zapis ukończonych lekcji w `localStorage`, z migracją wcześniejszego postępu.
 
 ## Prywatność i dane
 
