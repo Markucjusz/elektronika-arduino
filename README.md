@@ -1,30 +1,32 @@
-# Elektronika od podstaw
+# Elektronika Lab
 
-Prosty, rozwijalny serwis edukacyjny po polsku: nauka elektroniki i Arduino, mini-encyklopedia komponentów, kalkulatory oraz projekty uporządkowane według poziomu trudności.
+Praktyczna platforma edukacyjna po polsku do nauki elektroniki i Arduino. Łączy krótkie lekcje, mini-encyklopedię komponentów, kalkulatory i projekty krok po kroku.
 
 ## Uruchomienie
 
-Otwórz `index.html` w przeglądarce. Strona nie wymaga instalowania zależności ani uruchamiania serwera.
+Otwórz `index.html` w nowoczesnej przeglądarce. Projekt nie wymaga instalowania zależności ani backendu.
 
-## Zawartość
+## Struktura platformy
 
-- Ścieżka nauki od podstaw elektroniki do projektowania własnych układów.
-- Encyklopedia: rezystor, LED, kondensator, dioda, tranzystor i przycisk.
-- Kalkulatory prawa Ohma, rezystora LED i dzielnika napięcia.
-- Projekty startowe z Arduino i bez mikrokontrolera.
+- **Ścieżka nauki** — trzy poziomy prowadzą bezpośrednio do odpowiadających im materiałów.
+- **Materiały edukacyjne** — cel lekcji, wyjaśnienie, przykład, zadanie praktyczne i sprawdzenie wiedzy.
+- **Encyklopedia** — wyszukiwane karty komponentów z rozwijanymi informacjami o roli, wyprowadzeniach i bezpiecznym użyciu.
+- **Kalkulatory** — prawo Ohma, rezystor LED i dzielnik napięcia.
+- **Projekty** — lista części, instrukcja krok po kroku i opis zdobywanych umiejętności.
+- **Postęp nauki** — lokalny zapis ukończonych modułów w `localStorage`.
 
-## Panel edukacyjny
+## Prywatność i dane
 
-Wersja rozwojowa 0.2 wprowadza lokalny panel postępów z trzema etapami wprowadzającymi. Status ukończenia jest przechowywany w `localStorage` na urządzeniu użytkownika — aplikacja nie wymaga konta ani serwera. Dane można utracić po wyczyszczeniu danych przeglądarki.
+Platforma działa bez konta i backendu. Status ukończenia modułów jest przechowywany wyłącznie w pamięci lokalnej przeglądarki. Wyczyszczenie danych witryny może usunąć zapisany postęp.
 
-## Rozbudowa
+## Technologie
 
-Treści są rozdzielone na sekcje strony, a karty encyklopedii i projekty są opisane w `app.js`. Można dodawać kolejne hasła, kalkulatory i projekty bez frameworków ani usług zewnętrznych.
-
-## Publikacja w GitHub Pages
-
-W ustawieniach repozytorium wybierz **Settings → Pages → Deploy from a branch**, ustaw gałąź `main` i katalog `/ (root)`, a następnie zapisz. Strona będzie dostępna pod adresem `https://markucjusz.github.io/elektronika-arduino/`.
+Vanilla HTML, CSS i JavaScript. Grafika interfejsu i schematy są tworzone jako wektorowe SVG/CSS — bez zewnętrznych bibliotek i zewnętrznych zasobów graficznych.
 
 ## Bezpieczeństwo
 
-Przed podłączeniem układu sprawdź napięcie, polaryzację i dopuszczalny prąd elementów. Kalkulatory podają wyniki teoretyczne — w praktyce uwzględnij tolerancję komponentów i sprawdź ich dokumentację. Nie eksperymentuj z napięciem sieciowym.
+Kalkulatory pokazują wyniki teoretyczne. Przed montażem sprawdź dokumentację komponentów, tolerancję, dopuszczalne napięcie, prąd i moc. Pracuj na niskich napięciach; nie eksperymentuj z napięciem sieciowym.
+
+## Publikacja
+
+Po zatwierdzeniu zmian ustaw GitHub Pages na gałąź `main`, katalog `/ (root)`. Adres projektu: https://markucjusz.github.io/elektronika-arduino/
