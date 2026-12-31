@@ -90,16 +90,6 @@ const ohmResult = document.querySelector('#ohm-result');
 const ohmNote = document.querySelector('#ohm-note');
 
 
-const projectGroups = [
- ['LED i oświetlenie',[['Pierwszy obwód LED','Początkujący','Bez Arduino','LED, rezystor 330 Ω, płytka stykowa','Zbuduj pierwszy obwód i sprawdź polaryzację diody.'],['Sygnalizator świetlny','Początkujący','Arduino','Arduino UNO, 3 LED, rezystory','Zaprogramuj sekwencję świateł.']]],
- ['Czujniki i pomiary',[['Stacja temperatury','Średni','Arduino','Arduino, LM35 lub DHT11','Odczytaj temperaturę i wyświetl wynik w Serial Monitor.'],['Automatyczne światło','Średni','Arduino','LDR, rezystor, LED','Steruj diodą zależnie od oświetlenia.']]],
- ['Sterowanie i automatyka',[['Przycisk steruje LED','Początkujący','Arduino','Arduino, przycisk, LED, rezystor','Odczytaj przycisk przez INPUT_PULLUP i steruj wyjściem.'],['Sterowanie przekaźnikiem','Średni','Arduino','Moduł przekaźnika, Arduino','Poznaj sterowanie niskonapięciowym obciążeniem.']]],
- ['Wyświetlacze i interfejsy',[['Komunikat na LCD 1602','Średni','Arduino','LCD 1602 z adapterem I²C','Wyświetl tekst i poznaj magistralę I²C.']]],
- ['Silniki i napędy',[['Serwo z potencjometrem','Średni','Arduino','Serwo SG90, potencjometr','Steruj położeniem serwa na podstawie odczytu analogowego.']]],
- ['Komunikacja i integracja',[['Odczyt danych UART','Rozszerzony','Arduino','Arduino i drugi moduł UART','Poznaj transmisję szeregową i wymianę danych.']]]
-];
-document.querySelector('#project-grid').innerHTML=projectGroups.map((group,index)=>'<section class="project-category"><div class="project-category-heading"><div><span class="curriculum-kicker">KATEGORIA '+String(index+1).padStart(2,'0')+'</span><h3>'+group[0]+'</h3></div><span>'+group[1].length+' projektów</span></div><div class="project-category-grid">'+group[1].map(item=>'<details class="project-card"><summary><span class="project-difficulty">'+item[1]+' · '+item[2]+'</span><h4>'+item[0]+'</h4><p>'+item[4]+'</p><span class="project-open">Zobacz szczegóły ＋</span></summary><div class="project-detail"><p><strong>Potrzebne elementy:</strong> '+item[3]+'</p><p>'+item[4]+'</p><p class="project-learning">Pracuj etapami: zaplanuj połączenia, sprawdź parametry, zbuduj układ i wykonaj pomiary.</p></div></details>').join('')+'</div></section>').join('');
-
 function updateOhm() {
   const mode = ohmMode.value;
   const first = Number(document.querySelector('#ohm-first').value);
