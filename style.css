@@ -300,8 +300,8 @@ h2 { margin-bottom: 0; color: var(--navy); font-size: clamp(32px,4.2vw,48px); li
 .decoder-top strong{color:var(--navy)}
 .decoder-top label,.decoder-fields label{color:var(--muted);font-size:10px}
 .decoder-top select,.decoder-fields select{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:5px;background:#fff}
-.resistor-preview{height:55px;margin:12px 0 18px;display:flex;align-items:center;justify-content:center;gap:13px;border-radius:6px;background:#e6e9e6}
-.resistor-body{position:absolute;width:175px;height:24px;border-radius:13px;background:#d6b77d}
+ .resistor-preview{position:relative;height:55px;margin:12px 0 18px;display:flex;align-items:center;justify-content:center;gap:13px;border-radius:6px;background:#e6e9e6}
+ .resistor-body{position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);width:175px;height:24px;border-radius:13px;background:#d6b77d}
 .resistor-preview i{z-index:1;width:8px;height:36px;background:var(--band);border:1px solid #0002}
 .decoder-result{margin-top:15px;padding:14px;border-radius:6px;background:#fff}
 .decoder-result span{display:block;color:var(--muted);font:9px var(--mono)}
@@ -312,3 +312,5 @@ h2 { margin-bottom: 0; color: var(--navy); font-size: clamp(32px,4.2vw,48px); li
 .project-category-heading>span:last-child{color:var(--muted);font-size:10px}
 .project-category-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 @media(max-width:720px){.curriculum-lessons,.resistor-guide,.project-category-grid{grid-template-columns:1fr}.curriculum-path{padding:18px}.resistor-guide{padding:17px}.project-category-heading{align-items:flex-start;flex-direction:column}}
+
+.lesson-complete{margin-top:12px;padding:10px 13px;border:0;border-radius:5px;color:#fff;background:var(--navy);font-size:11px;font-weight:700;cursor:pointer}.curriculum-lesson[open] .curriculum-lesson-body{padding-top:12px}
