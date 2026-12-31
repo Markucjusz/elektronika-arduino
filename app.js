@@ -35,6 +35,24 @@ document.addEventListener('keydown', (event) => {
     searchInput.focus();
   }
 });
+
+componentCatalog.push(
+  {name:'Potencjometr',type:'Element regulacyjny',glyph:'◉',summary:'Reguluje napięcie na wyjściu suwaka.',role:'Działa jako regulowany dzielnik napięcia.',pins:'Dwa końce ścieżki oporowej i suwak.',tip:'Suwak można podłączyć do wejścia analogowego.'},
+  {name:'Fotorezystor LDR',type:'Czujnik',glyph:'☼',summary:'Zmienia rezystancję zależnie od światła.',role:'Zwykle rezystancja maleje wraz ze wzrostem oświetlenia.',pins:'Nie ma polaryzacji; wymaga dzielnika napięcia.',tip:'Odczytuj napięcie z punktu środkowego dzielnika.'},
+  {name:'Termistor NTC',type:'Czujnik',glyph:'℃',summary:'Zmniejsza rezystancję przy wzroście temperatury.',role:'Umożliwia pomiar temperatury w dzielniku napięcia.',pins:'Zwykle nie ma polaryzacji.',tip:'Do przeliczenia temperatury potrzebujesz parametrów modelu.'},
+  {name:'LM35',type:'Czujnik temperatury',glyph:'T',summary:'Analogowy czujnik temperatury.',role:'Generuje napięcie proporcjonalne do temperatury.',pins:'Zasilanie, masa i wyjście.',tip:'Sprawdź pinout konkretnej obudowy.'},
+  {name:'DHT11',type:'Czujnik',glyph:'H',summary:'Mierzy temperaturę i wilgotność.',role:'Przekazuje dane cyfrowe.',pins:'VCC, DATA, GND.',tip:'Odczytuj dane z odpowiednią biblioteką i częstotliwością.'},
+  {name:'HC-SR04',type:'Czujnik odległości',glyph:'◎',summary:'Mierzy odległość ultradźwiękami.',role:'Mierzy czas powrotu impulsu echa.',pins:'VCC, TRIG, ECHO, GND.',tip:'Sprawdź poziom logiczny ECHO przy płytkach 3,3 V.'},
+  {name:'Serwo SG90',type:'Napęd',glyph:'↻',summary:'Ustawia wał w zadanym położeniu.',role:'Sterowane sygnałem impulsowym.',pins:'Zasilanie, masa i sygnał.',tip:'Przy większym obciążeniu użyj osobnego zasilania.'},
+  {name:'Silnik DC',type:'Napęd',glyph:'⚙',summary:'Zamienia energię elektryczną na ruch.',role:'Wymaga tranzystora lub mostka H.',pins:'Dwa zaciski zasilania.',tip:'Nigdy nie zasilaj silnika bezpośrednio z pinu Arduino.'},
+  {name:'LCD 1602',type:'Wyświetlacz',glyph:'▤',summary:'Pokazuje tekst w dwóch wierszach.',role:'Może pracować równolegle lub przez I²C.',pins:'Zależnie od wersji: VCC, GND, SDA, SCL.',tip:'Sprawdź adres I²C i napięcie modułu.'},
+  {name:'74HC595',type:'Układ logiczny',glyph:'▥',summary:'Rozszerza liczbę wyjść cyfrowych.',role:'Przesuwa dane szeregowo i zatrzaskuje je na wyjściach.',pins:'VCC, GND, DATA, CLOCK, LATCH.',tip:'Dodaj kondensator odsprzęgający.'},
+  {name:'Moduł przekaźnika',type:'Sterowanie',glyph:'R',summary:'Przełącza obwód za pomocą styku.',role:'Oddziela obwód sterujący od przełączanego.',pins:'VCC, GND, IN oraz COM/NO/NC.',tip:'Pracuj na niskich napięciach i sprawdź parametry styków.'},
+  {name:'Płytka stykowa',type:'Prototypowanie',glyph:'▦',summary:'Buduj obwody bez lutowania.',role:'Wewnętrzne listwy łączą określone grupy otworów.',pins:'Szyny zasilania i grupy połączeń.',tip:'Sprawdź przerwy w szynach zasilania.'},
+  {name:'Arduino UNO R3',type:'Mikrokontroler',glyph:'⌘',summary:'Popularna płytka do nauki elektroniki.',role:'Odczytuje wejścia, wykonuje program i steruje wyjściami.',pins:'Piny cyfrowe, analogowe, zasilanie i GND.',tip:'Przestrzegaj limitów prądowych pinów.'},
+  {name:'ESP32',type:'Mikrokontroler',glyph:'⌁',summary:'Mikrokontroler z Wi-Fi i Bluetooth.',role:'Obsługuje wiele interfejsów i komunikację bezprzewodową.',pins:'Pinout zależy od konkretnej płytki.',tip:'GPIO zwykle pracują z logiką 3,3 V.'}
+);
+
 renderComponents('');
 renderProjects();
 
@@ -106,7 +124,7 @@ updateOhm();
 updateLed();
 updateDivider();
 
-const learningSteps = ['basics', 'arduino', 'design'];
+const learningSteps = ['basics', 'arduino', 'components', 'design'];
 const learningStorageKey = 'elektronika-lab-progress-v2';
 
 function readLearningProgress() {
@@ -188,12 +206,29 @@ if (curriculumRoot) {
   curriculumRoot.innerHTML = curriculumData.map((path, index) =>
     '<article class="curriculum-path" id="category-' + path.id + '">' +
       '<div class="curriculum-path-heading"><span class="curriculum-kicker">ŚCIEŻKA 0' + (index + 1) + '</span><h3>' + path.title + '</h3><p>' + path.desc + '</p></div>' +
-      '<ol class="curriculum-lessons">' + path.lessons.map((lesson, i) =>
-        '<li><a href="#lesson-' + path.id + '-' + i + '"><span>' + String(i + 1).padStart(2, '0') + '</span><strong>' + lesson[0] + '</strong><small>' + lesson[1] + '</small></a></li>'
-      ).join('') + '</ol>' +
+      '<div class="curriculum-lessons">' + path.lessons.map((lesson, i) =>
+        '<details class="curriculum-lesson" id="lesson-' + path.id + '-' + i + '"><summary><span>' + String(i + 1).padStart(2, '0') + '</span><strong>' + lesson[0] + '</strong><small>' + lesson[1] + '</small><b>＋</b></summary><div class="curriculum-lesson-body"><p>' + lesson[1] + '</p><p><strong>Cel:</strong> Zrozum zagadnienie i zastosuj je w praktyce. Przejdź od krótkiego wyjaśnienia do własnego eksperymentu.</p><p><strong>Ćwiczenie:</strong> Zapisz najważniejszą zależność, sprawdź ją na przykładzie i porównaj wynik z kalkulatorem lub pomiarem.</p></div></details>'
+      ).join('') + '</div>' +
     '</article>'
   ).join('');
 }
+
+
+const bandData = {
+  black:['Czarny',0,'#202124'],brown:['Brązowy',1,'#795548'],red:['Czerwony',2,'#e53935'],orange:['Pomarańczowy',3,'#fb8c00'],yellow:['Żółty',4,'#fdd835'],green:['Zielony',5,'#43a047'],blue:['Niebieski',6,'#1e88e5'],violet:['Fioletowy',7,'#8e24aa'],gray:['Szary',8,'#9e9e9e'],white:['Biały',9,'#f5f5f5'],gold:['Złoty',-1,'#c49a36'],silver:['Srebrny',-2,'#b7bdc5']
+};
+const bandSelects=['band-1','band-2','band-multiplier','band-tolerance'];
+const bandOptions={ 'band-1':Object.keys(bandData).slice(0,10),'band-2':Object.keys(bandData).slice(0,10),'band-multiplier':Object.keys(bandData),'band-tolerance':['brown','red','green','blue','violet','gray','gold','silver'] };
+bandSelects.forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML=bandOptions[id].map(k=>'<option value="'+k+'">'+bandData[k][0]+'</option>').join('')});
+if(document.getElementById('band-1')){document.getElementById('band-1').value='brown';document.getElementById('band-2').value='black';document.getElementById('band-multiplier').value='red';document.getElementById('band-tolerance').value='gold';}
+function decodeResistor(){
+ const count=Number(document.getElementById('band-count').value),keys=['band-1','band-2',...(count===5?['band-3']:[]),'band-multiplier','band-tolerance'].map(id=>document.getElementById(id)?.value).filter(Boolean);
+ const digits=keys.slice(0,count===5?3:2).map(k=>bandData[k][1]),mult=keys[count===5?3:2],tol=keys[count===5?4:3],factor=mult==='gold'?.1:mult==='silver'?.01:Math.pow(10,bandData[mult][1]),base=Number(digits.join('')),value=base*factor;
+ const fmt=n=>n>=1e6?(n/1e6)+' MΩ':n>=1e3?(n/1e3)+' kΩ':n+' Ω';
+ document.getElementById('resistor-value').textContent=fmt(value)+' ±'+({brown:1,red:2,green:.5,blue:.25,violet:.1,gray:.05,gold:5,silver:10}[tol])+'%';
+ document.getElementById('resistor-bands').innerHTML='<span class="resistor-body"></span>'+keys.map(k=>'<i style="--band:'+bandData[k][2]+'"></i>').join('');
+}
+['band-count',...bandSelects].forEach(id=>document.getElementById(id)?.addEventListener('change',decodeResistor));decodeResistor();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('#main-nav');
