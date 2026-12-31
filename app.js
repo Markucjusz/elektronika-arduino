@@ -106,7 +106,7 @@ updateOhm();
 updateLed();
 updateDivider();
 
-const learningSteps = ['basics', 'components', 'practice'];
+const learningSteps = ['basics', 'arduino', 'design'];
 const learningStorageKey = 'elektronika-lab-progress-v2';
 
 function readLearningProgress() {
@@ -121,8 +121,8 @@ function readLearningProgress() {
     const previous = JSON.parse(localStorage.getItem('elektronika-od-podstaw-progress-v1') || '{}');
     const migrated = {
       basics: previous.basics === true,
-      components: previous.components === true,
-      practice: previous.practice === true || previous.calculators === true
+      arduino: previous.arduino === true || previous.components === true,
+      design: previous.design === true || previous.practice === true || previous.calculators === true
     };
     if (Object.values(migrated).some(Boolean)) {
       localStorage.setItem(learningStorageKey, JSON.stringify(migrated));
@@ -152,6 +152,7 @@ function renderLearningProgress() {
     const card = document.querySelector('[data-step-card="' + step + '"]');
     const status = document.querySelector('[data-step-status="' + step + '"]');
     const button = document.querySelector('[data-step-toggle="' + step + '"]');
+    if (!card || !status || !button) return;
     card.classList.toggle('is-complete', done);
     status.textContent = done ? 'UKOŃCZONO' : 'DO ROZPOCZĘCIA';
     button.textContent = done ? 'Cofnij ukończenie modułu' : 'Oznacz moduł jako ukończony';
@@ -174,6 +175,25 @@ document.querySelectorAll('[data-step-toggle]').forEach((button) => {
   });
 });
 renderLearningProgress();
+
+
+const curriculumData = [
+  {id:'basics',title:'Elektronika od podstaw',desc:'Napięcie, prąd, opór, moc, obwody i pomiary.',lessons:[['Wielkości elektryczne','Poznaj V, A, Ω i W oraz zależności między nimi.'],['Prawo Ohma','Oblicz napięcie, prąd i rezystancję.'],['Obwody szeregowe i równoległe','Zrozum, jak zmieniają się prąd i napięcie.'],['Pierwszy obwód LED','Zbuduj LED z rezystorem i sprawdź polaryzację.']]},
+  {id:'arduino',title:'Arduino i programowanie',desc:'Płytka, piny, Arduino IDE, wejścia, wyjścia i komunikacja.',lessons:[['Poznaj płytkę Arduino','Rozpoznaj zasilanie, piny cyfrowe i analogowe.'],['Pierwszy program','Poznaj setup(), loop() i sterowanie LED.'],['Wejścia i wyjścia','Odczytaj przycisk i użyj INPUT_PULLUP.'],['Czujniki i Serial Monitor','Odczytaj dane i interpretuj sygnały.']]},
+  {id:'components',title:'Komponenty i czujniki',desc:'Elementy pasywne, półprzewodniki, czujniki i oznaczenia.',lessons:[['Rezystory i kondensatory','Poznaj wartości, tolerancję, moc i pojemność.'],['Diody i tranzystory','Rozpoznaj polaryzację i funkcje półprzewodników.'],['Czujniki','Porównaj czujniki temperatury, światła i odległości.'],['Oznaczenia elementów','Odczytaj paski rezystora i kody SMD.']]},
+  {id:'design',title:'Projektowanie układów',desc:'Schematy, dobór elementów, prototypowanie i diagnostyka.',lessons:[['Czytanie schematów','Rozpoznaj symbole i połączenia.'],['Dobór komponentów','Uwzględnij parametry, tolerancje i zapas.'],['Prototypowanie','Zaplanuj montaż i testy na płytce stykowej.'],['Diagnostyka','Wykonuj pomiary i dokumentuj rozwiązania.']]}
+];
+const curriculumRoot = document.querySelector('#learning-curriculum');
+if (curriculumRoot) {
+  curriculumRoot.innerHTML = curriculumData.map((path, index) =>
+    '<article class="curriculum-path" id="category-' + path.id + '">' +
+      '<div class="curriculum-path-heading"><span class="curriculum-kicker">ŚCIEŻKA 0' + (index + 1) + '</span><h3>' + path.title + '</h3><p>' + path.desc + '</p></div>' +
+      '<ol class="curriculum-lessons">' + path.lessons.map((lesson, i) =>
+        '<li><a href="#lesson-' + path.id + '-' + i + '"><span>' + String(i + 1).padStart(2, '0') + '</span><strong>' + lesson[0] + '</strong><small>' + lesson[1] + '</small></a></li>'
+      ).join('') + '</ol>' +
+    '</article>'
+  ).join('');
+}
 
 const menuToggle = document.querySelector('.menu-toggle');
 const mainNav = document.querySelector('#main-nav');
